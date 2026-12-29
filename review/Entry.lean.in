@@ -1,0 +1,80 @@
+/-!
+Extra entry point for a replay from an empty environment, following
+dependencies of selected statements, including their imported proofs.
+Append this fragment after the replay functions in Lean4Lean's Main.lean,
+replacing the command-line entry point. No change to the type checker.
+-/
+
+def mainTargets : List Name :=
+  [`FourDNC.four_permutations_dnc, `FourDNC.negative_sacks, `FourDNC.theoremA,
+   `FourDNC.theoremB, `FourDNC.theoremAB, `FourDNC.sacks_on_cone,
+   `FourDNC.sacks_post, `FourDNC.arslanov, `FourDNC.pointwise,
+   `FourDNC.joint_estimation, `FourDNC.lemma_6_2, `FourDNC.lemma_7_1,
+   `FourDNC.cofinal_four, `FourDNC.c_e_upper,
+   `FourDNC.Numbering.halts_degree,
+   `FourDNC.Numbering.lists,
+   `FourDNC.lemma_4_1,
+   `FourDNC.joint_exhausts,
+   `FourDNC.lemma_6_1,
+   `FourDNC.lemma_6_2_on_cone,
+   `FourDNC.lemma_7_1_on_cone,
+   `FourDNC.lemma_8_1,
+   `FourDNC.positive_dnc,
+   `FourDNC.both_dichotomies, `FourDNC.page_one, `FourDNC.Explicit.dnc_iff]
+
+unsafe def main (args : List String) : IO UInt32 := do
+  initSearchPath (← findSysroot)
+  let verbose := "--verbose" ∈ args
+  let ext := "--extra" ∈ args
+  let module := if ext then `FourConsequences else if "--single" ∈ args then
+      `FourPermutationsStandalone else `FourPermutationsDNC
+  let auditTargets := if ext then mainTargets ++
+    [`Martin.borel_cone, `Martin.martin_borel,
+     `FourDNC.cone_checked, `FourDNC.upper_checked, `FourDNC.trichotomy_checked,
+     `FourDNC.finite_iff, `FourDNC.level_step_iff,
+     `FourDNC.finite_rea_complete,
+     `FourDNC.finite_rea_pointwise,
+     `FourDNC.nce_level,
+     `FourDNC.corollary_11_1,
+     `FourDNC.corollary_11_2,
+     `FourDNC.finite_endpoint,
+     `FourDNC.finite_no_middle,
+     `FourDNC.nce_no_middle,
+     `FourDNC.corollary_13_1,
+     `FourDNC.Basis.choose_low,
+     `FourDNC.superlow_example,
+     `FourDNC.example_checked]
+    else mainTargets
+  Lean.withImportModules #[{module := module}] {} (trustLevel := 0) fun env => do
+    let ctx : Context := { newConstants := env.constants.map₁, verbose }
+    let mut remaining : NameSet := ∅
+    for (n, ci) in ctx.newConstants do
+      if !ci.isUnsafe && !ci.isPartial then
+        remaining := remaining.insert n
+    let start : Kernel.Environment := .empty module
+    unless start.constants.toList.length = 0 do
+      throw (IO.userError "expected an empty environment")
+    IO.println s!"Starting from {start.constants.toList.length} declarations"
+    let (_, s) ← StateRefT'.run (s := ({ env := start, remaining } : State)) do
+      ReaderT.run (r := ctx) do
+        -- Checking the primitive quotient type requires Eq to have been checked first.
+        for n in [`Eq, `Bool, `Nat, `Quot] do replayConstant n
+        for t in auditTargets do
+          replayConstant t
+          let some (.thmInfo _) := (← get).env.find? t
+            | throw (IO.userError s!"missing theorem {t}")
+          IO.println s!"Checked {t} after {(← get).numAdded} declarations"
+        checkPostponedConstructors
+        checkPostponedRecursors
+        checkQuotInit
+    unless s.pending.isEmpty do
+      throw (IO.userError "incomplete replay")
+    let mut axs := #[]
+    for (n, ci) in s.env.constants.toList do
+      if let .axiomInfo _ := ci then
+        unless n == `propext || n == `Classical.choice || n == `Quot.sound do
+          throw (IO.userError s!"additional axiom {n}")
+        axs := axs.push n
+    IO.println s!"Axioms {axs}"
+    IO.println s!"Lean4Lean accepted {s.numAdded} declarations, yielding {s.env.constants.toList.length} constants"
+    return 0

@@ -1,0 +1,530 @@
+FourDNC.numbering_exists : Nonempty FourDNC.Numbering
+FourDNC.Numbering.at_oracle (Φ : FourDNC.Numbering) {p : SacksChecks.Effective.Oracle.PF} {x : SacksChecks.Tape}
+  (h : TuringReducible p (SacksChecks.Effective.Oracle.oracle x)) : ∃ e, Φ.eval e x = p
+FourDNC.measurable_avoid.{u_1} {Ω : Type u_1} [MeasurableSpace Ω] {u v : Ω → SacksChecks.Tape} (Φ : FourDNC.Numbering)
+  (hu : Measurable u) (hv : Measurable v) : MeasurableSet {a | FourDNC.Avoid Φ (u a) (v a)}
+FourDNC.disjoint_events (Φ : FourDNC.Numbering) (f : SacksChecks.Tape → SacksChecks.Tape) (x : SacksChecks.Tape)
+  (h : SacksChecks.Effective.Oracle.degree (f x) ≤ SacksChecks.Effective.Oracle.degree x) :
+  ¬FourDNC.Avoid Φ x (SacksChecks.Effective.augmented f x)
+FourDNC.gen_pr (b z : Bool) : Primrec ⇑(FourDNC.gen b z) ∧ Primrec ⇑(Equiv.symm (FourDNC.gen b z))
+FourDNC.fixed_parameter (Φ : FourDNC.Numbering) (B : SacksChecks.Tape) : ∃ p, FourDNC.Majorant Φ B p
+FourDNC.Majorant.on_cone {Φ : FourDNC.Numbering} {B : SacksChecks.Tape} {p : SacksChecks.Cube}
+  (h : FourDNC.Majorant Φ B p) :
+  ∀ᵐ (x : SacksChecks.Tape) ∂FourDNC.law p,
+    SacksChecks.Effective.Oracle.degree B ≤ SacksChecks.Effective.Oracle.degree x
+FourDNC.names_ae (p : SacksChecks.Cube) : ∀ᵐ (x : SacksChecks.Tape) ∂FourDNC.law p, ∃ L, FourDNC.Names p L x
+FourDNC.ComputesName (p : SacksChecks.Cube) (x : SacksChecks.Tape) : Prop
+SacksChecks.Bits.Swaps.variance.{u_1} {I : Type u_1} [Countable I] {p : I → ↑SacksChecks.UnitInt} {d : ℕ}
+  (R : SacksChecks.Bits.Swaps p d) (hd : 0 < d) :
+  SacksChecks.varianceBound (SacksChecks.Bits.law p) fun i => SacksChecks.Bits.move (R.e i)
+FourDNC.sample_var (p : SacksChecks.Cube) {d : ℕ} (hd : 0 < d) :
+  SacksChecks.varianceBound (FourDNC.law p) (FourDNC.sample d)
+FourDNC.zero_one (p : SacksChecks.Cube) {E : Set SacksChecks.Tape} (he : MeasurableSet E)
+  (hi : ∀ (i : ℕ) (x : SacksChecks.Tape), FourDNC.moveRow i x ∈ E ↔ x ∈ E) :
+  (∀ᵐ (x : SacksChecks.Tape) ∂FourDNC.law p, x ∈ E) ∨ ∀ᵐ (x : SacksChecks.Tape) ∂FourDNC.law p, x ∉ E
+SacksChecks.uniform_padding.{u_1, u_2, u_3} {X : Type u_1} [MeasurableSpace X] {μ : MeasureTheory.Measure X}
+  [MeasureTheory.IsProbabilityMeasure μ] {I : Type u_2} {L : Type u_3} [Fintype I] {T : L → X → X} {S : I → X → X}
+  {U : Set X} (ht : ∀ (s : L), MeasureTheory.MeasurePreserving (T s) μ μ) (hs : ∀ (i : I), Measurable (S i))
+  (hc : ∀ (s : L) (i : I) (x : X), T s (S i x) = S i (T s x)) (hx : SacksChecks.expand μ S) (hu : MeasurableSet U)
+  (hμ : μ.real U ≤ SacksChecks.η) {e : L} (he : T e = id) (words : ℕ → List L) :
+  ∃ K,
+    MeasurableSet K ∧
+      μ.real Kᶜ ≤ 8 * SacksChecks.η / 3 ∧
+        ∀ (j : ℕ),
+          ∀ x ∈ K, SacksChecks.act T (words j) x ∈ K → x ∉ SacksChecks.fail T S U (SacksChecks.pad e (words j) (j + 1))
+FourDNC.translate (p : SacksChecks.Cube) {f : SacksChecks.Tape → SacksChecks.Tape} (hf : Measurable f)
+  (hi : FourDNC.Global f) : Nonempty (FourDNC.Translator p f)
+FourDNC.lemma_4_1 {p : SacksChecks.Cube} {B : SacksChecks.Tape} {f : SacksChecks.Tape → SacksChecks.Tape}
+  (Φ : FourDNC.Numbering)
+  (hc :
+    ∀ᵐ (x : SacksChecks.Tape) ∂FourDNC.law p,
+      SacksChecks.Effective.Oracle.degree B ≤ SacksChecks.Effective.Oracle.degree x)
+  (hf : Measurable f) (hi : FourDNC.Symmetry B f) :
+  ∃ K l,
+    MeasurableSet K ∧
+      (FourDNC.law p).real Kᶜ ≤ 8 / 3 * (1 / 2) ^ 20 ∧
+        ∀ (i : ℕ),
+          ∀ x ∈ K,
+            FourDNC.moveRow i x ∈ K →
+              ∀ (n : ℕ),
+                Φ.eval l (SacksChecks.Effective.augmented f x) (Nat.pair i n) =
+                  Part.some (SacksChecks.Effective.augmented f (FourDNC.moveRow i x) n).toNat
+FourDNC.joint_exhausts {C : Set (SacksChecks.Tape × SacksChecks.Tape)} (hC : IsClopen C) :
+  ∃ u,
+    ∀ (f : SacksChecks.Tape → SacksChecks.Tape) (x : SacksChecks.Tape),
+      x ∈ FourDNC.joint f u ↔ (x, SacksChecks.Effective.augmented f x) ∈ C
+FourDNC.joint_estimation {p : SacksChecks.Cube} {f : SacksChecks.Tape → SacksChecks.Tape} (D : FourDNC.Translator p f)
+  (hf : Measurable f) :
+  ∃ G g,
+    MeasurableSet G ∧
+      99 / 100 < (FourDNC.law p).real G ∧
+        SacksChecks.Effective.Oracle.Program g ∧
+          ∀ x ∈ G,
+            ∀ (j : ℕ),
+              ∃ b ∈ g (SacksChecks.Effective.augmented f x) j, b ≤ 1000 ∧ FourDNC.Near 1 b (FourDNC.rounded p f j)
+FourDNC.lemma_6_1 {p : SacksChecks.Cube} {B : SacksChecks.Tape} {f : SacksChecks.Tape → SacksChecks.Tape}
+  (Φ : FourDNC.Numbering)
+  (hc :
+    ∀ᵐ (x : SacksChecks.Tape) ∂FourDNC.law p,
+      SacksChecks.Effective.Oracle.degree B ≤ SacksChecks.Effective.Oracle.degree x)
+  (hf : Measurable f) (hi : FourDNC.Symmetry B f) :
+  ∃ G i,
+    MeasurableSet G ∧
+      99 / 100 < (FourDNC.law p).real G ∧
+        ∀ x ∈ G,
+          ∀ (j : ℕ),
+            ∃ b ∈ Φ.eval i (SacksChecks.Effective.augmented f x) j, b ≤ 1000 ∧ FourDNC.Near 1 b (FourDNC.rounded p f j)
+FourDNC.Translator.reconstruction {p : SacksChecks.Cube} {f : SacksChecks.Tape → SacksChecks.Tape}
+  {H : SacksChecks.Tape} (D : FourDNC.Translator p f) (hf : Measurable f) (h : FourDNC.CanTest p f H) :
+  0 <
+    (FourDNC.law p).real
+      {x |
+        SacksChecks.Effective.Oracle.degree (SacksChecks.Effective.augmented f x) ≤
+          SacksChecks.Effective.Oracle.degree (SacksChecks.Effective.join H x)}
+FourDNC.lemma_6_2_on_cone {p : SacksChecks.Cube} {B : SacksChecks.Tape} {f : SacksChecks.Tape → SacksChecks.Tape}
+  {H : SacksChecks.Tape}
+  (hc :
+    ∀ᵐ (x : SacksChecks.Tape) ∂FourDNC.law p,
+      SacksChecks.Effective.Oracle.degree B ≤ SacksChecks.Effective.Oracle.degree x)
+  (hf : Measurable f) (hi : FourDNC.Symmetry B f) (h : FourDNC.Estimates p f H) :
+  0 <
+    (FourDNC.law p).real
+      {x |
+        SacksChecks.Effective.Oracle.degree (SacksChecks.Effective.augmented f x) ≤
+          SacksChecks.Effective.Oracle.degree (SacksChecks.Effective.join H x)}
+FourDNC.hard_name {p : SacksChecks.Cube} {Φ : FourDNC.Numbering} {B : SacksChecks.Tape} (hp : FourDNC.Majorant Φ B p)
+  {f : SacksChecks.Tape → SacksChecks.Tape} (D : FourDNC.Translator p f) (hf : Measurable f)
+  (hl : ∀ᵐ (x : SacksChecks.Tape) ∂FourDNC.law p, x ∉ FourDNC.low f) :
+  ∃ H L, FourDNC.Names p L H ∧ ¬FourDNC.CanTest p f H
+FourDNC.lemma_7_1_on_cone {p : SacksChecks.Cube} {B : SacksChecks.Tape} {f : SacksChecks.Tape → SacksChecks.Tape}
+  {Φ : FourDNC.Numbering} (hp : FourDNC.Majorant Φ B p) (hf : Measurable f) (hi : FourDNC.Symmetry B f)
+  (hl : ∀ᵐ (x : SacksChecks.Tape) ∂FourDNC.law p, x ∉ FourDNC.low f) :
+  ∃ H, FourDNC.ComputesName p H ∧ ¬FourDNC.Estimates p f H
+FourDNC.finite_packing (p : SacksChecks.Cube) (e : ℕ) (a : ℕ → ℕ) :
+  ∃ L,
+    ∀ (j : ℕ),
+      ∃ n,
+        L ≤ n + 1 ∧
+          j ≤ n ∧
+            ∀ w ∈ FourDNC.vocab (n + 1),
+              FourDNC.Close L 0 w (FourDNC.prefixOf a L) →
+                ¬FourDNC.Near 6 (FourDNC.atD w j) (a j) → FourDNC.Light p e n 3 w
+FourDNC.read_heavy {p : SacksChecks.Cube} {a : ℕ → ℕ} {x : SacksChecks.Tape} {L : ℕ} (ha : ∀ (j : ℕ), a j ≤ 1000)
+  (h : ¬FourDNC.Sparse p a) (hx : FourDNC.Names p L x) : FourDNC.Reads a 6 x
+FourDNC.lemma_8_1 {p : SacksChecks.Cube} {B : SacksChecks.Tape} {f : SacksChecks.Tape → SacksChecks.Tape}
+  {Φ : FourDNC.Numbering} (hp : FourDNC.Majorant Φ B p) (hf : Measurable f) (hi : FourDNC.Symmetry B f)
+  (hl : ∀ᵐ (x : SacksChecks.Tape) ∂FourDNC.law p, x ∉ FourDNC.low f) (e : ℕ) :
+  ∃ n, FourDNC.Light p e n 3 (FourDNC.prefixOf (FourDNC.rounded p f) (n + 1))
+FourDNC.diagonal_search {Φ : FourDNC.Numbering} {p : SacksChecks.Cube} {a : ℕ → ℕ} {x y : SacksChecks.Tape} {L : ℕ}
+  (hxy : SacksChecks.Effective.evens y = x) (hx : FourDNC.Names p L x) (he : x ∉ FourDNC.errAll Φ p a)
+  (hs : FourDNC.Sparse p a) (hr : FourDNC.Reads a 1 y) : FourDNC.Avoid Φ x y
+FourDNC.err_bound {Φ : FourDNC.Numbering} {B : SacksChecks.Tape} {p : SacksChecks.Cube} (hp : FourDNC.Majorant Φ B p)
+  (a : ℕ → ℕ) : (FourDNC.law p).real (FourDNC.errAll Φ p a) ≤ 1 / 4
+FourDNC.positive_dnc {p : SacksChecks.Cube} {Φ : FourDNC.Numbering} {B : SacksChecks.Tape}
+  {f : SacksChecks.Tape → SacksChecks.Tape} (hp : FourDNC.Majorant Φ B p) (hf : Measurable f)
+  (D : FourDNC.Translator p f) (hl : ∀ᵐ (x : SacksChecks.Tape) ∂FourDNC.law p, x ∉ FourDNC.low f) :
+  74 / 100 < (FourDNC.law p).real (FourDNC.high Φ f)
+FourDNC.global_result {p : SacksChecks.Cube} {Φ : FourDNC.Numbering} {B : SacksChecks.Tape}
+  {f : SacksChecks.Tape → SacksChecks.Tape} (hp : FourDNC.Majorant Φ B p) (hf : Measurable f) (hi : FourDNC.Global f) :
+  (∀ᵐ (x : SacksChecks.Tape) ∂FourDNC.law p, x ∈ FourDNC.low f) ∨
+    ∀ᵐ (x : SacksChecks.Tape) ∂FourDNC.law p, x ∈ FourDNC.high Φ f
+FourDNC.theoremA (Φ : FourDNC.Numbering) (B : SacksChecks.Tape) :
+  ∃ p,
+    (∀ᵐ (x : SacksChecks.Tape) ∂FourDNC.law p,
+        SacksChecks.Effective.Oracle.degree B ≤ SacksChecks.Effective.Oracle.degree x) ∧
+      ∀ (f : SacksChecks.Tape → SacksChecks.Tape),
+        Measurable f →
+          FourDNC.Symmetry B f →
+            Xor'
+              (∀ᵐ (x : SacksChecks.Tape) ∂FourDNC.law p,
+                SacksChecks.Effective.Oracle.degree (f x) ≤ SacksChecks.Effective.Oracle.degree x)
+              (∀ᵐ (x : SacksChecks.Tape) ∂FourDNC.law p,
+                ∃ d,
+                  TuringReducible (FourDNC.natOracle d)
+                      (SacksChecks.Effective.Oracle.oracle (SacksChecks.Effective.join x (f x))) ∧
+                    ∀ (e m : ℕ), m ∈ Φ.eval e x e → d e ≠ m)
+FourDNC.arslanov {Φ : FourDNC.Numbering} {x y : SacksChecks.Tape} (hce : FourDNC.CEIn x y)
+  (h : FourDNC.Avoid Φ x (SacksChecks.Effective.join x y)) :
+  SacksChecks.Effective.Oracle.degree (SacksChecks.Effective.jump x) ≤
+    SacksChecks.Effective.Oracle.degree (SacksChecks.Effective.join x y)
+FourDNC.pointwise {Φ : FourDNC.Numbering} {x y : SacksChecks.Tape} {f : SacksChecks.Tape → SacksChecks.Tape}
+  (h : FourDNC.Avoid Φ x (SacksChecks.Effective.augmented f x)) (hce : FourDNC.CEIn x y)
+  (hy :
+    SacksChecks.Effective.Oracle.degree (f x) ≤ SacksChecks.Effective.Oracle.degree (SacksChecks.Effective.join x y)) :
+  SacksChecks.Effective.Oracle.degree (SacksChecks.Effective.jump x) ≤
+    SacksChecks.Effective.Oracle.degree (SacksChecks.Effective.join x y)
+FourDNC.theoremB (B : SacksChecks.Tape) :
+  ∃ p,
+    (∀ᵐ (x : SacksChecks.Tape) ∂FourDNC.law p,
+        SacksChecks.Effective.Oracle.degree B ≤ SacksChecks.Effective.Oracle.degree x) ∧
+      ∀ (i : ℕ),
+        FourDNC.Symmetry B (SacksChecks.Effective.Oracle.W i) →
+          Xor'
+            (∀ᵐ (x : SacksChecks.Tape) ∂FourDNC.law p,
+              SacksChecks.Effective.Oracle.degree (SacksChecks.Effective.Oracle.W i x) ≤
+                SacksChecks.Effective.Oracle.degree x)
+            (∀ᵐ (x : SacksChecks.Tape) ∂FourDNC.law p,
+              SacksChecks.Effective.Oracle.degree (SacksChecks.Effective.jump x) ≤
+                SacksChecks.Effective.Oracle.degree (SacksChecks.Effective.join x (SacksChecks.Effective.Oracle.W i x)))
+FourDNC.theoremAB (Φ : FourDNC.Numbering) (B : SacksChecks.Tape) :
+  ∃ p,
+    (∀ᵐ (x : SacksChecks.Tape) ∂FourDNC.law p,
+        SacksChecks.Effective.Oracle.degree B ≤ SacksChecks.Effective.Oracle.degree x) ∧
+      (∀ (f : SacksChecks.Tape → SacksChecks.Tape),
+          Measurable f →
+            FourDNC.Symmetry B f →
+              Xor'
+                (∀ᵐ (x : SacksChecks.Tape) ∂FourDNC.law p,
+                  SacksChecks.Effective.Oracle.degree (f x) ≤ SacksChecks.Effective.Oracle.degree x)
+                (∀ᵐ (x : SacksChecks.Tape) ∂FourDNC.law p, FourDNC.Avoid Φ x (SacksChecks.Effective.join x (f x)))) ∧
+        ∀ (f : SacksChecks.Tape → SacksChecks.Tape),
+          SacksChecks.Effective.Oracle.Enumerates f →
+            FourDNC.Symmetry B f →
+              Xor'
+                (∀ᵐ (x : SacksChecks.Tape) ∂FourDNC.law p,
+                  SacksChecks.Effective.Oracle.degree (f x) ≤ SacksChecks.Effective.Oracle.degree x)
+                (∀ᵐ (x : SacksChecks.Tape) ∂FourDNC.law p,
+                  SacksChecks.Effective.Oracle.degree (SacksChecks.Effective.jump x) ≤
+                    SacksChecks.Effective.Oracle.degree (SacksChecks.Effective.join x (f x)))
+FourDNC.sacks_on_cone (B : SacksChecks.Tape) :
+  ¬∃ f,
+      SacksChecks.Effective.Oracle.Enumerates f ∧
+        FourDNC.InvariantOn B f ∧
+          ∀ (x : SacksChecks.Tape),
+            SacksChecks.Effective.Oracle.degree B ≤ SacksChecks.Effective.Oracle.degree x →
+              SacksChecks.Effective.Oracle.degree x < SacksChecks.Effective.Oracle.degree (f x) ∧
+                SacksChecks.Effective.Oracle.degree (f x) <
+                  SacksChecks.Effective.Oracle.degree (SacksChecks.Effective.jump x)
+FourDNC.sacks_post :
+  ¬∃ i,
+      (∀ (x y : SacksChecks.Tape),
+          SacksChecks.Effective.Oracle.degree x = SacksChecks.Effective.Oracle.degree y →
+            SacksChecks.Effective.Oracle.degree (SacksChecks.Effective.Oracle.W i x) =
+              SacksChecks.Effective.Oracle.degree (SacksChecks.Effective.Oracle.W i y)) ∧
+        ∀ (x : SacksChecks.Tape),
+          SacksChecks.Effective.Oracle.degree x <
+              SacksChecks.Effective.Oracle.degree (SacksChecks.Effective.Oracle.W i x) ∧
+            SacksChecks.Effective.Oracle.degree (SacksChecks.Effective.Oracle.W i x) <
+              SacksChecks.Effective.Oracle.degree (SacksChecks.Effective.jump x)
+FourDNC.cofinal_four {B : SacksChecks.Tape} {f : SacksChecks.Tape → SacksChecks.Tape} (Φ : FourDNC.Numbering)
+  (hf : Measurable f) (hi : FourDNC.Symmetry B f)
+  (hl : FourDNC.OnCone fun x => ¬SacksChecks.Effective.Oracle.degree (f x) ≤ SacksChecks.Effective.Oracle.degree x) :
+  FourDNC.OftenAbove fun x => FourDNC.Avoid Φ x (SacksChecks.Effective.join x (f x))
+FourDNC.c_e_upper (Φ : FourDNC.Numbering) (B : SacksChecks.Tape) :
+  ∃ p,
+    (∀ᵐ (x : SacksChecks.Tape) ∂FourDNC.law p,
+        SacksChecks.Effective.Oracle.degree B ≤ SacksChecks.Effective.Oracle.degree x) ∧
+      ∀ (f : SacksChecks.Tape → SacksChecks.Tape),
+        Measurable f →
+          FourDNC.Symmetry B f →
+            (∀ᵐ (x : SacksChecks.Tape) ∂FourDNC.law p,
+                SacksChecks.Effective.Oracle.degree (f x) ≤ SacksChecks.Effective.Oracle.degree x) ∨
+              ∀ᵐ (x : SacksChecks.Tape) ∂FourDNC.law p,
+                FourDNC.Avoid Φ x (SacksChecks.Effective.augmented f x) ∧
+                  ∀ (a : SacksChecks.Tape),
+                    FourDNC.CEIn x a →
+                      SacksChecks.Effective.Oracle.degree (f x) ≤
+                          SacksChecks.Effective.Oracle.degree (SacksChecks.Effective.join x a) →
+                        SacksChecks.Effective.Oracle.degree (SacksChecks.Effective.jump x) ≤
+                          SacksChecks.Effective.Oracle.degree (SacksChecks.Effective.join x a)
+FourDNC.both_dichotomies (B : SacksChecks.Tape) :
+  ∃ p,
+    (∀ᵐ (x : SacksChecks.Tape) ∂FourDNC.law p,
+        SacksChecks.Effective.Oracle.degree B ≤ SacksChecks.Effective.Oracle.degree x) ∧
+      ∀ (Φ : FourDNC.Numbering),
+        (∀ (f : SacksChecks.Tape → SacksChecks.Tape),
+            Measurable f →
+              FourDNC.Symmetry B f →
+                Xor'
+                  (∀ᵐ (x : SacksChecks.Tape) ∂FourDNC.law p,
+                    SacksChecks.Effective.Oracle.degree (f x) ≤ SacksChecks.Effective.Oracle.degree x)
+                  (∀ᵐ (x : SacksChecks.Tape) ∂FourDNC.law p,
+                    ∃ d,
+                      TuringReducible (FourDNC.natOracle d)
+                          (SacksChecks.Effective.Oracle.oracle (SacksChecks.Effective.join x (f x))) ∧
+                        ∀ (e m : ℕ), m ∈ Φ.eval e x e → d e ≠ m)) ∧
+          ∀ (i : ℕ),
+            FourDNC.Symmetry B (Φ.enumerated i) →
+              Xor'
+                (∀ᵐ (x : SacksChecks.Tape) ∂FourDNC.law p,
+                  SacksChecks.Effective.Oracle.degree (Φ.enumerated i x) ≤ SacksChecks.Effective.Oracle.degree x)
+                (∀ᵐ (x : SacksChecks.Tape) ∂FourDNC.law p,
+                  SacksChecks.Effective.Oracle.degree (Φ.halts x) ≤
+                    SacksChecks.Effective.Oracle.degree (SacksChecks.Effective.join x (Φ.enumerated i x)))
+FourDNC.page_one : PageOne.TheoremsAB
+FourDNC.four_permutations_dnc : FourStatement.FourPermutations
+FourDNC.negative_sacks : FourStatement.Sacks
+FourDNC.corollary_11_1 {B : SacksChecks.Tape} {f : SacksChecks.Tape → SacksChecks.Tape} (Φ : FourDNC.Numbering)
+  (hf : Measurable f) (hi : FourDNC.InvariantOn B (SacksChecks.Effective.augmented f)) :
+  Xor' (FourDNC.OnCone fun x => SacksChecks.Effective.Oracle.degree (f x) ≤ SacksChecks.Effective.Oracle.degree x)
+    (FourDNC.OnCone fun x => FourDNC.Avoid Φ x (SacksChecks.Effective.join x (f x)))
+FourDNC.cone_checked : FourStatement.ConeDichotomy
+FourDNC.finite_rea_complete {Φ : FourDNC.Numbering} {x z : SacksChecks.Tape} (hz : FourDNC.FiniteREA x z)
+  (ha : FourDNC.Avoid Φ x z) :
+  SacksChecks.Effective.Oracle.degree (SacksChecks.Effective.jump x) ≤ SacksChecks.Effective.Oracle.degree z
+FourDNC.finite_rea_pointwise {Φ : FourDNC.Numbering} {f : SacksChecks.Tape → SacksChecks.Tape} {x z : SacksChecks.Tape}
+  (ha : FourDNC.Avoid Φ x (SacksChecks.Effective.augmented f x)) (hz : FourDNC.FiniteREA x z)
+  (h :
+    SacksChecks.Effective.Oracle.degree (SacksChecks.Effective.augmented f x) ≤ SacksChecks.Effective.Oracle.degree z) :
+  SacksChecks.Effective.Oracle.degree (SacksChecks.Effective.jump x) ≤ SacksChecks.Effective.Oracle.degree z
+FourDNC.finite_iff (x z : SacksChecks.Tape) : FourDNC.FiniteREA x z ↔ FourStatement.FiniteREA x z
+FourDNC.corollary_11_2 {B : SacksChecks.Tape} {f : SacksChecks.Tape → SacksChecks.Tape} (hf : Measurable f)
+  (hi : FourDNC.InvariantOn B (SacksChecks.Effective.augmented f))
+  (hl : FourDNC.OnCone fun x => ¬SacksChecks.Effective.Oracle.degree (f x) ≤ SacksChecks.Effective.Oracle.degree x) :
+  FourDNC.Subcone B fun x =>
+    ∀ (z : SacksChecks.Tape),
+      FourDNC.FiniteREA x z →
+        SacksChecks.Effective.Oracle.degree (SacksChecks.Effective.join x (f x)) ≤
+            SacksChecks.Effective.Oracle.degree z →
+          SacksChecks.Effective.Oracle.degree (SacksChecks.Effective.jump x) ≤ SacksChecks.Effective.Oracle.degree z
+FourDNC.upper_checked : FourStatement.FiniteUpperBounds
+FourDNC.finite_endpoint {B : SacksChecks.Tape} {f : SacksChecks.Tape → SacksChecks.Tape} (hf : Measurable f)
+  (hi : FourDNC.InvariantOn B (SacksChecks.Effective.augmented f))
+  (h :
+    ∀ (x : SacksChecks.Tape),
+      SacksChecks.Effective.Oracle.degree B ≤ SacksChecks.Effective.Oracle.degree x →
+        SacksChecks.Effective.Oracle.degree x ≤ SacksChecks.Effective.Oracle.degree (f x) ∧
+          SacksChecks.Effective.Oracle.degree (f x) ≤
+              SacksChecks.Effective.Oracle.degree (SacksChecks.Effective.jump x) ∧
+            FourDNC.FiniteREA x (f x)) :
+  Xor' (FourDNC.Subcone B fun x => SacksChecks.Effective.Oracle.degree (f x) = SacksChecks.Effective.Oracle.degree x)
+    (FourDNC.Subcone B fun x =>
+      SacksChecks.Effective.Oracle.degree (f x) = SacksChecks.Effective.Oracle.degree (SacksChecks.Effective.jump x))
+FourDNC.finite_no_middle {B : SacksChecks.Tape} {f : SacksChecks.Tape → SacksChecks.Tape} (hf : Measurable f)
+  (hi : FourDNC.InvariantOn B (SacksChecks.Effective.augmented f)) :
+  ¬∀ (x : SacksChecks.Tape),
+      SacksChecks.Effective.Oracle.degree B ≤ SacksChecks.Effective.Oracle.degree x →
+        SacksChecks.Effective.Oracle.degree x < SacksChecks.Effective.Oracle.degree (f x) ∧
+          SacksChecks.Effective.Oracle.degree (f x) <
+              SacksChecks.Effective.Oracle.degree (SacksChecks.Effective.jump x) ∧
+            FourDNC.FiniteREA x (f x)
+FourDNC.nce_level {x A : SacksChecks.Tape} {n : ℕ} (ha : FourDNC.NCE n x A) :
+  FourDNC.Level n x (SacksChecks.Effective.join x A)
+FourDNC.nce_no_middle {B : SacksChecks.Tape} {f : SacksChecks.Tape → SacksChecks.Tape} (hf : Measurable f)
+  (hi : FourDNC.InvariantOn B (SacksChecks.Effective.augmented f)) :
+  ¬∀ (x : SacksChecks.Tape),
+      SacksChecks.Effective.Oracle.degree B ≤ SacksChecks.Effective.Oracle.degree x →
+        SacksChecks.Effective.Oracle.degree x < SacksChecks.Effective.Oracle.degree (f x) ∧
+          SacksChecks.Effective.Oracle.degree (f x) <
+              SacksChecks.Effective.Oracle.degree (SacksChecks.Effective.jump x) ∧
+            ∃ n a,
+              FourDNC.NCE n x a ∧
+                SacksChecks.Effective.Oracle.degree (f x) =
+                  SacksChecks.Effective.Oracle.degree (SacksChecks.Effective.join x a)
+FourDNC.corollary_13_1 {B : SacksChecks.Tape} {f : SacksChecks.Tape → SacksChecks.Tape} (Φ : FourDNC.Numbering)
+  (hf : Measurable f) (hi : FourDNC.InvariantOn B f) :
+  (FourDNC.ConstantDegree f ∨ FourDNC.IdentityDegree f ∨ FourDNC.StrictDNC Φ f) ∧
+    ¬(FourDNC.ConstantDegree f ∧ FourDNC.IdentityDegree f) ∧
+      ¬(FourDNC.ConstantDegree f ∧ FourDNC.StrictDNC Φ f) ∧ ¬(FourDNC.IdentityDegree f ∧ FourDNC.StrictDNC Φ f)
+FourDNC.trichotomy_checked : FourStatement.Trichotomy
+FourDNC.Basis.choose_low {B : SacksChecks.Tape → Prop} {x : SacksChecks.Tape}
+  (hb : SacksChecks.Effective.Search fun x => B) (hne : ∃ z, ¬B (SacksChecks.Effective.join x z)) :
+  ∃ z,
+    ¬B (SacksChecks.Effective.join x z) ∧
+      FourDNC.TruthTable (SacksChecks.Effective.jump (SacksChecks.Effective.join x z)) (SacksChecks.Effective.jump x)
+FourDNC.superlow_example (Φ : FourDNC.Numbering) (x : SacksChecks.Tape) :
+  ∃ z,
+    (FourDNC.DNC Φ x fun e => (z e).toNat) ∧
+      FourDNC.TruthTable (SacksChecks.Effective.jump (SacksChecks.Effective.join x z)) (SacksChecks.Effective.jump x) ∧
+        SacksChecks.Effective.Oracle.degree x < SacksChecks.Effective.Oracle.degree (SacksChecks.Effective.join x z) ∧
+          SacksChecks.Effective.Oracle.degree (SacksChecks.Effective.join x z) <
+              SacksChecks.Effective.Oracle.degree (SacksChecks.Effective.jump x) ∧
+            FourDNC.Avoid Φ x (SacksChecks.Effective.join x z) ∧ ¬FourDNC.FiniteREA x (SacksChecks.Effective.join x z)
+FourDNC.example_checked : PageOne.LowExample
+def FourStatement.bits : FourStatement.RealSet → ℕ →. ℕ :=
+fun x n => Part.some (x n).toNat
+def FourStatement.interleave : FourStatement.RealSet → FourStatement.RealSet → FourStatement.RealSet :=
+fun x y j => if j % 2 = 0 then x (j / 2) else y (j / 2)
+def FourStatement.product : (ℕ → ↑FourStatement.Bias) → MeasureTheory.Measure FourStatement.RealSet :=
+fun p => MeasureTheory.Measure.infinitePi fun i => (PMF.bernoulli (ENNReal.ofReal ↑(p i)) ⋯).toMeasure
+def PageOne.pos : PageOne.Track → PageOne.Track → ℕ → ℕ :=
+fun u v k => Nat.pair (Nat.pair (Equiv.intEquivNat u.1) u.2) (Nat.pair (Nat.pair (Equiv.intEquivNat v.1) v.2) k)
+def PageOne.back : PageOne.Track → PageOne.Track :=
+fun u => (u.1 - 1, u.2)
+def PageOne.swapRow : PageOne.Track → PageOne.Track :=
+fun u =>
+  if u.1 = 0 then (Equiv.intEquivNat.symm ((Nat.unpair u.2).1 + 1), (Nat.unpair u.2).2)
+  else (0, Nat.pair (Equiv.intEquivNat u.1 - 1) u.2)
+def PageOne.law : (ℕ → ↑FourStatement.Bias) → MeasureTheory.Measure FourStatement.RealSet :=
+fun p => FourStatement.product fun j => p (Nat.unpair (Nat.unpair j).2).2
+structure PageOne.Hypotheses (Φ : PageOne.ListOfPrograms) : Prop
+number of parameters: 1
+fields:
+  PageOne.Hypotheses.universal : ∀ (x : FourStatement.RealSet),
+      TuringReducible (fun z => Φ (Nat.unpair z).1 x (Nat.unpair z).2) (FourStatement.bits x)
+  PageOne.Hypotheses.covers : ∀ (x : FourStatement.RealSet) (q : ℕ →. ℕ),
+      TuringReducible q (FourStatement.bits x) → ∃ i, Φ i x = q
+  PageOne.Hypotheses.specialize : ∀ (i : ℕ),
+      ∃ j, Computable j ∧ ∀ (a : ℕ) (x : FourStatement.RealSet) (n : ℕ), Φ (j a) x n = Φ i x (Nat.pair a n)
+  PageOne.Hypotheses.halting_open : ∀ (i n : ℕ), IsOpen {x | (Φ i x n).Dom}
+constructor:
+  PageOne.Hypotheses.mk {Φ : PageOne.ListOfPrograms}
+    (universal :
+      ∀ (x : FourStatement.RealSet),
+        TuringReducible (fun z => Φ (Nat.unpair z).1 x (Nat.unpair z).2) (FourStatement.bits x))
+    (covers : ∀ (x : FourStatement.RealSet) (q : ℕ →. ℕ), TuringReducible q (FourStatement.bits x) → ∃ i, Φ i x = q)
+    (specialize :
+      ∀ (i : ℕ), ∃ j, Computable j ∧ ∀ (a : ℕ) (x : FourStatement.RealSet) (n : ℕ), Φ (j a) x n = Φ i x (Nat.pair a n))
+    (halting_open : ∀ (i n : ℕ), IsOpen {x | (Φ i x n).Dom}) : PageOne.Hypotheses Φ
+def PageOne.W : PageOne.ListOfPrograms → ℕ → FourStatement.RealSet → FourStatement.RealSet :=
+fun Φ i x n => decide (Φ i x n).Dom
+def PageOne.jump : PageOne.ListOfPrograms → FourStatement.RealSet → FourStatement.RealSet :=
+fun Φ x e => decide (Φ e x e).Dom
+def PageOne.Symmetry : PageOne.Actions →
+  FourStatement.RealSet → (FourStatement.RealSet → FourStatement.RealSet) → Prop :=
+fun P B f =>
+  ∀ (x : FourStatement.RealSet),
+    TuringReducible (FourStatement.bits B) (FourStatement.bits x) →
+      ∀ (i j : Bool),
+        TuringEquivalent (FourStatement.bits (PageOne.Y f (x ∘ ⇑(P i j)))) (FourStatement.bits (PageOne.Y f x))
+def PageOne.Specified : PageOne.Actions → Prop :=
+fun P =>
+  ∀ (u v : PageOne.Track) (k : ℕ),
+    (P false false) (PageOne.pos u v k) = PageOne.pos (PageOne.back u) v k ∧
+      (P false true) (PageOne.pos u v k) = PageOne.pos (PageOne.swapRow u) v k ∧
+        (P true false) (PageOne.pos u v k) = PageOne.pos u (PageOne.back v) k ∧
+          (P true true) (PageOne.pos u v k) = PageOne.pos u (PageOne.swapRow v) k
+def PageOne.DNC : PageOne.ListOfPrograms → FourStatement.RealSet → FourStatement.RealSet → Prop :=
+fun Φ x y => ∃ d, TuringReducible (fun n => Part.some (d n)) (FourStatement.bits y) ∧ ∀ (e m : ℕ), m ∈ Φ e x e → d e ≠ m
+def PageOne.Below : FourStatement.RealSet → FourStatement.RealSet → Prop :=
+fun x y =>
+  TuringReducible (FourStatement.bits x) (FourStatement.bits y) ∧
+    ¬TuringReducible (FourStatement.bits y) (FourStatement.bits x)
+def PageOne.NoIntermediate : PageOne.ListOfPrograms → FourStatement.RealSet → Prop :=
+fun Φ B =>
+  ¬∃ i,
+      (∀ (x y : FourStatement.RealSet),
+          TuringReducible (FourStatement.bits B) (FourStatement.bits x) →
+            TuringReducible (FourStatement.bits B) (FourStatement.bits y) →
+              TuringEquivalent (FourStatement.bits x) (FourStatement.bits y) →
+                TuringEquivalent (FourStatement.bits (PageOne.W Φ i x)) (FourStatement.bits (PageOne.W Φ i y))) ∧
+        ∀ (x : FourStatement.RealSet),
+          TuringReducible (FourStatement.bits B) (FourStatement.bits x) →
+            PageOne.Below x (PageOne.W Φ i x) ∧ PageOne.Below (PageOne.W Φ i x) (PageOne.jump Φ x)
+def PageOne.TheoremsAB : Prop :=
+(∃ Φ, PageOne.Hypotheses Φ) ∧
+  ∃ P,
+    PageOne.Specified P ∧
+      (Function.Injective fun t => P t.1 t.2) ∧
+        (∀ (i j : Bool), Primrec ⇑(P i j) ∧ Primrec ⇑(Equiv.symm (P i j))) ∧
+          ∀ (B : FourStatement.RealSet),
+            ∃ p,
+              (∀ (k : ℕ), ↑(p (2 * k)) = ↑(B k).toNat) ∧
+                MeasureTheory.IsProbabilityMeasure (PageOne.law p) ∧
+                  (∀ᵐ (x : FourStatement.RealSet) ∂PageOne.law p,
+                      TuringReducible (FourStatement.bits B) (FourStatement.bits x)) ∧
+                    ∀ (Φ : PageOne.ListOfPrograms),
+                      PageOne.Hypotheses Φ →
+                        (∀ (f : FourStatement.RealSet → FourStatement.RealSet),
+                            Measurable f →
+                              PageOne.Symmetry P B f →
+                                Xor'
+                                  (∀ᵐ (x : FourStatement.RealSet) ∂PageOne.law p,
+                                    TuringReducible (FourStatement.bits (f x)) (FourStatement.bits x))
+                                  (∀ᵐ (x : FourStatement.RealSet) ∂PageOne.law p, PageOne.DNC Φ x (PageOne.Y f x))) ∧
+                          (∀ (i : ℕ),
+                              PageOne.Symmetry P B (PageOne.W Φ i) →
+                                Xor'
+                                  (∀ᵐ (x : FourStatement.RealSet) ∂PageOne.law p,
+                                    TuringReducible (FourStatement.bits (PageOne.W Φ i x)) (FourStatement.bits x))
+                                  (∀ᵐ (x : FourStatement.RealSet) ∂PageOne.law p,
+                                    TuringReducible (FourStatement.bits (PageOne.jump Φ x))
+                                      (FourStatement.bits (PageOne.Y (PageOne.W Φ i) x)))) ∧
+                            PageOne.NoIntermediate Φ B
+def FourStatement.CEIn : FourStatement.RealSet → FourStatement.RealSet → Prop :=
+fun x a => ∃ q, TuringReducible q (FourStatement.bits x) ∧ ∀ (n : ℕ), a n = true ↔ (q n).Dom
+def FourStatement.Avoid : FourStatement.RealSet → FourStatement.RealSet → Prop :=
+fun x y =>
+  ∀ (q : ℕ →. ℕ),
+    TuringReducible q (FourStatement.bits x) →
+      ∃ d, TuringReducible (fun n => Part.some (d n)) (FourStatement.bits y) ∧ ∀ (n m : ℕ), m ∈ q n → d n ≠ m
+def FourStatement.FourPermutations : Prop :=
+∃ P,
+  (∀ (i j : Bool), Primrec ⇑(P i j) ∧ Primrec ⇑(Equiv.symm (P i j))) ∧
+    ∀ (B : FourStatement.RealSet),
+      ∃ p,
+        MeasureTheory.IsProbabilityMeasure (FourStatement.product p) ∧
+          (∀ᵐ (x : FourStatement.RealSet) ∂FourStatement.product p,
+              TuringReducible (FourStatement.bits B) (FourStatement.bits x)) ∧
+            ∀ (f : FourStatement.RealSet → FourStatement.RealSet),
+              Measurable f →
+                (∀ (x : FourStatement.RealSet),
+                    TuringReducible (FourStatement.bits B) (FourStatement.bits x) →
+                      ∀ (i j : Bool),
+                        TuringEquivalent (FourStatement.bits (FourStatement.interleave x (f x)))
+                          (FourStatement.bits (FourStatement.interleave (x ∘ ⇑(P i j)) (f (x ∘ ⇑(P i j)))))) →
+                  Xor'
+                    (∀ᵐ (x : FourStatement.RealSet) ∂FourStatement.product p,
+                      TuringReducible (FourStatement.bits (f x)) (FourStatement.bits x))
+                    (∀ᵐ (x : FourStatement.RealSet) ∂FourStatement.product p,
+                      FourStatement.Avoid x (FourStatement.interleave x (f x)) ∧
+                        ∀ (a : FourStatement.RealSet),
+                          FourStatement.CEIn x a →
+                            TuringReducible (FourStatement.bits (f x))
+                                (FourStatement.bits (FourStatement.interleave x a)) →
+                              ∀ (w : FourStatement.RealSet),
+                                FourStatement.CEIn x w →
+                                  TuringReducible (FourStatement.bits w)
+                                    (FourStatement.bits (FourStatement.interleave x a)))
+def FourStatement.Sacks : Prop :=
+¬∃ B f,
+    Measurable f ∧
+      (∀ (x y : FourStatement.RealSet),
+          TuringReducible (FourStatement.bits B) (FourStatement.bits x) →
+            TuringReducible (FourStatement.bits B) (FourStatement.bits y) →
+              TuringEquivalent (FourStatement.bits x) (FourStatement.bits y) →
+                TuringEquivalent (FourStatement.bits (f x)) (FourStatement.bits (f y))) ∧
+        ∀ (x : FourStatement.RealSet),
+          TuringReducible (FourStatement.bits B) (FourStatement.bits x) →
+            FourStatement.CEIn x (f x) ∧
+              TuringReducible (FourStatement.bits x) (FourStatement.bits (f x)) ∧
+                ¬TuringReducible (FourStatement.bits (f x)) (FourStatement.bits x) ∧
+                  ∃ w, FourStatement.CEIn x w ∧ ¬TuringReducible (FourStatement.bits w) (FourStatement.bits (f x))
+def FourStatement.FiniteREA : FourStatement.RealSet → FourStatement.RealSet → Prop :=
+fun x z =>
+  ∃ n u,
+    u 0 = x ∧
+      (∀ i < n, ∃ a, FourStatement.CEIn (u i) a ∧ u (i + 1) = FourStatement.interleave (u i) a) ∧
+        TuringEquivalent (FourStatement.bits z) (FourStatement.bits (u n))
+def FourStatement.ConeDichotomy : Prop :=
+∀ (b : FourStatement.RealSet) (f : FourStatement.RealSet → FourStatement.RealSet),
+  Measurable f →
+    FourStatement.Invariant b (FourStatement.Joined f) →
+      Xor' (FourStatement.OnCone fun x => TuringReducible (FourStatement.bits (f x)) (FourStatement.bits x))
+        (FourStatement.OnCone fun x => FourStatement.Avoid x (FourStatement.Joined f x))
+def FourStatement.FiniteUpperBounds : Prop :=
+∀ (b : FourStatement.RealSet) (f : FourStatement.RealSet → FourStatement.RealSet),
+  Measurable f →
+    FourStatement.Invariant b (FourStatement.Joined f) →
+      (FourStatement.OnCone fun x => ¬TuringReducible (FourStatement.bits (f x)) (FourStatement.bits x)) →
+        ∃ c,
+          TuringReducible (FourStatement.bits b) (FourStatement.bits c) ∧
+            ∀ (x : FourStatement.RealSet),
+              TuringReducible (FourStatement.bits c) (FourStatement.bits x) →
+                ∀ (z : FourStatement.RealSet),
+                  FourStatement.FiniteREA x z →
+                    TuringReducible (FourStatement.bits (FourStatement.Joined f x)) (FourStatement.bits z) →
+                      ∀ (a : FourStatement.RealSet),
+                        FourStatement.CEIn x a → TuringReducible (FourStatement.bits a) (FourStatement.bits z)
+def FourStatement.Trichotomy : Prop :=
+∀ (b : FourStatement.RealSet) (f : FourStatement.RealSet → FourStatement.RealSet),
+  Measurable f →
+    FourStatement.Invariant b f →
+      let C := ∃ y, FourStatement.OnCone fun x => TuringEquivalent (FourStatement.bits (f x)) (FourStatement.bits y);
+      let I := FourStatement.OnCone fun x => TuringEquivalent (FourStatement.bits (f x)) (FourStatement.bits x);
+      let H :=
+        FourStatement.OnCone fun x =>
+          TuringReducible (FourStatement.bits x) (FourStatement.bits (f x)) ∧
+            ¬TuringReducible (FourStatement.bits (f x)) (FourStatement.bits x) ∧ FourStatement.Avoid x (f x);
+      (C ∨ I ∨ H) ∧ ¬(C ∧ I) ∧ ¬(C ∧ H) ∧ ¬(I ∧ H)
+def PageOne.TruthTable : FourStatement.RealSet → FourStatement.RealSet → Prop :=
+fun y x => ∃ t, Computable t ∧ ∀ (n : ℕ), y n = true ↔ ∃ c ∈ t n, ∀ a ∈ c, x a.1 = a.2
+def PageOne.LowExample : Prop :=
+∀ (Φ : PageOne.ListOfPrograms),
+  PageOne.Hypotheses Φ →
+    ∀ (x : FourStatement.RealSet),
+      ∃ d,
+        (∀ (e m : ℕ), m ∈ Φ e x e → (d e).toNat ≠ m) ∧
+          let z := FourStatement.interleave x d;
+          PageOne.TruthTable (PageOne.jump Φ z) (PageOne.jump Φ x) ∧
+            PageOne.Below x z ∧ PageOne.Below z (PageOne.jump Φ x) ∧ PageOne.DNC Φ x z

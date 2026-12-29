@@ -1,0 +1,30 @@
+Starting from 0 declarations
+FourPermutationsDNC:thmDecl FourDNC.law_product: lean4lean took 1025
+Checked FourDNC.four_permutations_dnc after 32978 declarations
+Checked FourDNC.negative_sacks after 32985 declarations
+Checked FourDNC.theoremA after 32987 declarations
+Checked FourDNC.theoremB after 32997 declarations
+Checked FourDNC.theoremAB after 32998 declarations
+Checked FourDNC.sacks_on_cone after 33000 declarations
+Checked FourDNC.sacks_post after 33001 declarations
+Checked FourDNC.arslanov after 33001 declarations
+Checked FourDNC.pointwise after 33001 declarations
+Checked FourDNC.joint_estimation after 33004 declarations
+Checked FourDNC.lemma_6_2 after 33013 declarations
+Checked FourDNC.lemma_7_1 after 33017 declarations
+Checked FourDNC.cofinal_four after 33022 declarations
+Checked FourDNC.c_e_upper after 33023 declarations
+Checked FourDNC.Numbering.halts_degree after 33025 declarations
+Checked FourDNC.Numbering.lists after 33029 declarations
+Checked FourDNC.lemma_4_1 after 33031 declarations
+Checked FourDNC.joint_exhausts after 33034 declarations
+Checked FourDNC.lemma_6_1 after 33035 declarations
+Checked FourDNC.lemma_6_2_on_cone after 33036 declarations
+Checked FourDNC.lemma_7_1_on_cone after 33037 declarations
+Checked FourDNC.lemma_8_1 after 33038 declarations
+Checked FourDNC.positive_dnc after 33038 declarations
+Checked FourDNC.both_dichotomies after 33040 declarations
+Checked FourDNC.page_one after 33081 declarations
+Checked FourDNC.Explicit.dnc_iff after 33081 declarations
+Axioms #[Quot.sound, Classical.choice, propext]
+Lean4Lean accepted 33081 declarations, yielding 34644 constants

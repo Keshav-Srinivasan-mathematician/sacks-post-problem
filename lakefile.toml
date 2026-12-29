@@ -1,0 +1,22 @@
+name = "FourPermutationsDNC"
+version = "1.0.0"
+defaultTargets = ["FourPermutationsDNC"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "v4.21.0"
+
+[[lean_lib]]
+name = "FourPermutationsDNC"
+roots = ["DncFoundation", "FourStatement", "DncPrograms", "DncAvoid", "DncArray", "DncTranslate", "DncFixed", "DncName", "DncWords", "DncMass", "DncPacking", "DncTests", "DncRecovery", "DncTally", "DncEstimate", "DncBounded", "DncTable", "DncSelection", "DncVote", "DncReconstruct", "DncSlices", "DncFubini", "DncTheoremA", "DncStages", "DncArslanov", "DncTheoremB", "DncReference", "DncRationals", "DncCofinal", "DncDetails", "FourPageOne", "DncPageOne", "FourPermutationsDNC"]
+
+[[lean_lib]]
+name = "MartinProofs"
+srcDir = "MartinInput"
+roots = ["ReferenceOracles", "ReferenceBorel", "Local", "Degrees", "Games", "Split", "Random", "Density", "Sparse", "Regressive", "OpenCodes", "ML", "RefineOpen", "Van", "LexMin", "Marks", "Freeze", "Cuts", "Names", "Noisy", "SampleDegree", "Avoid", "RowShift", "Rows", "AtomList", "Successor", "TestFns", "Tails", "Warp", "RowLaw", "Single", "Block", "Approx", "Probe", "Mass", "Contents", "Scores", "OneGate", "Gates", "View", "Decode", "Survey", "ProductFixed", "Equilibrium", "BestResponse", "Success", "Presentation", "Weak", "Lots", "Blend", "Accuracy", "Markers", "Coding", "Transfer", "Capture", "Weights", "Runs", "Limit", "Likelihood", "Control", "PairTrials", "Bias", "Collision", "Exclusion", "Readings", "BorelPartI", "MartinBorel", "CheckBorel", "BorelDet", "FixedPointTheorems"]
+globs = ["ReferenceOracles", "ReferenceBorel", "Local", "Degrees", "Games", "Split", "Random", "Density", "Sparse", "Regressive", "OpenCodes", "ML", "RefineOpen", "Van", "LexMin", "Marks", "Freeze", "Cuts", "Names", "Noisy", "SampleDegree", "Avoid", "RowShift", "Rows", "AtomList", "Successor", "TestFns", "Tails", "Warp", "RowLaw", "Single", "Block", "Approx", "Probe", "Mass", "Contents", "Scores", "OneGate", "Gates", "View", "Decode", "Survey", "ProductFixed", "Equilibrium", "BestResponse", "Success", "Presentation", "Weak", "Lots", "Blend", "Accuracy", "Markers", "Coding", "Transfer", "Capture", "Weights", "Runs", "Limit", "Likelihood", "Control", "PairTrials", "Bias", "Collision", "Exclusion", "Readings", "BorelPartI", "MartinBorel", "CheckBorel", "BorelDet.+", "FixedPointTheorems.+"]
+
+[[lean_lib]]
+name = "FourConsequences"
+roots = ["DncCone", "DncPartI", "DncTower", "DncRoute", "DncProject", "DncMarkers", "DncFiniteREA", "DncLevels", "DncChanges", "DncEndpoints", "DncCompact", "DncTT", "DncBasis", "DncExample", "FourExampleStatement", "DncExampleCheck", "FourConeStatement", "FourConeCheck", "FourConsequences"]

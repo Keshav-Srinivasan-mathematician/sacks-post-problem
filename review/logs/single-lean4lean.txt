@@ -1,0 +1,37 @@
+Starting from 0 declarations
+FourPermutationsStandalone:defnDecl Complex.commRing: lean4lean took 1579
+FourPermutationsStandalone:thmDecl Complex.normSq._proof_3: lean4lean took 5780
+FourPermutationsStandalone:thmDecl pow_left_strictMonoOn₀: lean4lean took 1314
+FourPermutationsStandalone:thmDecl NNReal.powOrderIso._proof_2: lean4lean took 4106
+FourPermutationsStandalone:defnDecl StrictMono.orderIso: lean4lean took 1340
+FourPermutationsStandalone:thmDecl IsClosed.mem_of_ge_of_forall_exists_gt: lean4lean took 2732
+FourPermutationsStandalone:thmDecl IsClosed.Icc_subset_of_forall_exists_gt: lean4lean took 2913
+FourPermutationsStandalone:thmDecl FourDNC.law_product: lean4lean took 1412
+Checked FourDNC.four_permutations_dnc after 32955 declarations
+Checked FourDNC.negative_sacks after 32962 declarations
+Checked FourDNC.theoremA after 32964 declarations
+Checked FourDNC.theoremB after 32974 declarations
+Checked FourDNC.theoremAB after 32975 declarations
+Checked FourDNC.sacks_on_cone after 32977 declarations
+Checked FourDNC.sacks_post after 32978 declarations
+Checked FourDNC.arslanov after 32978 declarations
+Checked FourDNC.pointwise after 32978 declarations
+Checked FourDNC.joint_estimation after 32981 declarations
+Checked FourDNC.lemma_6_2 after 32989 declarations
+Checked FourDNC.lemma_7_1 after 32993 declarations
+Checked FourDNC.cofinal_four after 32998 declarations
+Checked FourDNC.c_e_upper after 32999 declarations
+Checked FourDNC.Numbering.halts_degree after 33001 declarations
+Checked FourDNC.Numbering.lists after 33005 declarations
+Checked FourDNC.lemma_4_1 after 33007 declarations
+Checked FourDNC.joint_exhausts after 33010 declarations
+Checked FourDNC.lemma_6_1 after 33011 declarations
+Checked FourDNC.lemma_6_2_on_cone after 33012 declarations
+Checked FourDNC.lemma_7_1_on_cone after 33013 declarations
+Checked FourDNC.lemma_8_1 after 33014 declarations
+Checked FourDNC.positive_dnc after 33014 declarations
+Checked FourDNC.both_dichotomies after 33016 declarations
+Checked FourDNC.page_one after 33056 declarations
+Checked FourDNC.Explicit.dnc_iff after 33056 declarations
+Axioms #[Quot.sound, Classical.choice, propext]
+Lean4Lean accepted 33056 declarations, yielding 34619 constants

@@ -1,0 +1,339 @@
+ℹ [2408/2717] Replayed FourPermutationsDNC
+info: FourPermutationsDNC.lean:18:0: FourDNC.page_one : PageOne.TheoremsAB
+info: FourPermutationsDNC.lean:19:0: FourDNC.theoremA (Φ : Numbering) (B : SacksChecks.Tape) :
+  ∃ p,
+    (∀ᵐ (x : SacksChecks.Tape) ∂law p, SacksChecks.Effective.Oracle.degree B ≤ SacksChecks.Effective.Oracle.degree x) ∧
+      ∀ (f : SacksChecks.Tape → SacksChecks.Tape),
+        Measurable f →
+          Symmetry B f →
+            Xor'
+              (∀ᵐ (x : SacksChecks.Tape) ∂law p,
+                SacksChecks.Effective.Oracle.degree (f x) ≤ SacksChecks.Effective.Oracle.degree x)
+              (∀ᵐ (x : SacksChecks.Tape) ∂law p,
+                ∃ d,
+                  TuringReducible (natOracle d)
+                      (SacksChecks.Effective.Oracle.oracle (SacksChecks.Effective.join x (f x))) ∧
+                    ∀ (e m : ℕ), m ∈ Φ.eval e x e → d e ≠ m)
+info: FourPermutationsDNC.lean:20:0: FourDNC.theoremAB (Φ : Numbering) (B : SacksChecks.Tape) :
+  ∃ p,
+    (∀ᵐ (x : SacksChecks.Tape) ∂law p, SacksChecks.Effective.Oracle.degree B ≤ SacksChecks.Effective.Oracle.degree x) ∧
+      (∀ (f : SacksChecks.Tape → SacksChecks.Tape),
+          Measurable f →
+            Symmetry B f →
+              Xor'
+                (∀ᵐ (x : SacksChecks.Tape) ∂law p,
+                  SacksChecks.Effective.Oracle.degree (f x) ≤ SacksChecks.Effective.Oracle.degree x)
+                (∀ᵐ (x : SacksChecks.Tape) ∂law p, Avoid Φ x (SacksChecks.Effective.join x (f x)))) ∧
+        ∀ (f : SacksChecks.Tape → SacksChecks.Tape),
+          SacksChecks.Effective.Oracle.Enumerates f →
+            Symmetry B f →
+              Xor'
+                (∀ᵐ (x : SacksChecks.Tape) ∂law p,
+                  SacksChecks.Effective.Oracle.degree (f x) ≤ SacksChecks.Effective.Oracle.degree x)
+                (∀ᵐ (x : SacksChecks.Tape) ∂law p,
+                  SacksChecks.Effective.Oracle.degree (SacksChecks.Effective.jump x) ≤
+                    SacksChecks.Effective.Oracle.degree (SacksChecks.Effective.join x (f x)))
+info: FourPermutationsDNC.lean:21:0: FourDNC.both_dichotomies (B : SacksChecks.Tape) :
+  ∃ p,
+    (∀ᵐ (x : SacksChecks.Tape) ∂law p, SacksChecks.Effective.Oracle.degree B ≤ SacksChecks.Effective.Oracle.degree x) ∧
+      ∀ (Φ : Numbering),
+        (∀ (f : SacksChecks.Tape → SacksChecks.Tape),
+            Measurable f →
+              Symmetry B f →
+                Xor'
+                  (∀ᵐ (x : SacksChecks.Tape) ∂law p,
+                    SacksChecks.Effective.Oracle.degree (f x) ≤ SacksChecks.Effective.Oracle.degree x)
+                  (∀ᵐ (x : SacksChecks.Tape) ∂law p,
+                    ∃ d,
+                      TuringReducible (natOracle d)
+                          (SacksChecks.Effective.Oracle.oracle (SacksChecks.Effective.join x (f x))) ∧
+                        ∀ (e m : ℕ), m ∈ Φ.eval e x e → d e ≠ m)) ∧
+          ∀ (i : ℕ),
+            Symmetry B (Φ.enumerated i) →
+              Xor'
+                (∀ᵐ (x : SacksChecks.Tape) ∂law p,
+                  SacksChecks.Effective.Oracle.degree (Φ.enumerated i x) ≤ SacksChecks.Effective.Oracle.degree x)
+                (∀ᵐ (x : SacksChecks.Tape) ∂law p,
+                  SacksChecks.Effective.Oracle.degree (Φ.halts x) ≤
+                    SacksChecks.Effective.Oracle.degree (SacksChecks.Effective.join x (Φ.enumerated i x)))
+info: FourPermutationsDNC.lean:22:0: FourDNC.sacks_on_cone (B : SacksChecks.Tape) :
+  ¬∃ f,
+      SacksChecks.Effective.Oracle.Enumerates f ∧
+        InvariantOn B f ∧
+          ∀ (x : SacksChecks.Tape),
+            SacksChecks.Effective.Oracle.degree B ≤ SacksChecks.Effective.Oracle.degree x →
+              SacksChecks.Effective.Oracle.degree x < SacksChecks.Effective.Oracle.degree (f x) ∧
+                SacksChecks.Effective.Oracle.degree (f x) <
+                  SacksChecks.Effective.Oracle.degree (SacksChecks.Effective.jump x)
+info: FourPermutationsDNC.lean:24:0: 'FourDNC.page_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: FourPermutationsDNC.lean:25:0: 'FourDNC.Explicit.dnc_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: FourPermutationsDNC.lean:26:0: 'FourDNC.Explicit.jump_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: FourPermutationsDNC.lean:27:0: 'FourDNC.standard' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: FourPermutationsDNC.lean:28:0: 'FourDNC.gen_pr' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: FourPermutationsDNC.lean:29:0: 'FourDNC.law_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: FourPermutationsDNC.lean:30:0: 'FourDNC.joint_estimation' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: FourPermutationsDNC.lean:31:0: 'FourDNC.Numbering.halts_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: FourPermutationsDNC.lean:32:0: 'FourDNC.Numbering.lists' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: FourPermutationsDNC.lean:33:0: 'FourDNC.lemma_4_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: FourPermutationsDNC.lean:34:0: 'FourDNC.joint_exhausts' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: FourPermutationsDNC.lean:35:0: 'FourDNC.lemma_6_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: FourPermutationsDNC.lean:36:0: 'FourDNC.lemma_6_2_on_cone' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: FourPermutationsDNC.lean:37:0: 'FourDNC.lemma_7_1_on_cone' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: FourPermutationsDNC.lean:38:0: 'FourDNC.lemma_8_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: FourPermutationsDNC.lean:39:0: 'FourDNC.positive_dnc' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: FourPermutationsDNC.lean:40:0: 'FourDNC.both_dichotomies' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: FourPermutationsDNC.lean:41:0: 'FourDNC.lemma_6_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: FourPermutationsDNC.lean:42:0: 'FourDNC.lemma_7_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: FourPermutationsDNC.lean:43:0: 'FourDNC.theoremA' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: FourPermutationsDNC.lean:44:0: 'FourDNC.arslanov' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: FourPermutationsDNC.lean:45:0: 'FourDNC.pointwise' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: FourPermutationsDNC.lean:46:0: 'FourDNC.theoremB' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: FourPermutationsDNC.lean:47:0: 'FourDNC.theoremAB' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: FourPermutationsDNC.lean:48:0: 'FourDNC.sacks_on_cone' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: FourPermutationsDNC.lean:49:0: 'FourDNC.sacks_post' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: FourPermutationsDNC.lean:50:0: 'FourDNC.four_checked' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: FourPermutationsDNC.lean:51:0: 'FourDNC.sacks_checked' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: FourPermutationsDNC.lean:52:0: 'FourDNC.cofinal_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: FourPermutationsDNC.lean:53:0: 'FourDNC.c_e_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: FourPermutationsDNC.lean:54:0: 'FourDNC.four_permutations_dnc' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: FourPermutationsDNC.lean:55:0: 'FourDNC.negative_sacks' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2410/2717] Replayed Local
+info: MartinInput/Local.lean:5033:0: 'RandomJoin.local_martin' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3092/3156] Replayed Games
+info: MartinInput/Games.lean:232:0: 'Martin.borel_cone' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3095/3156] Replayed Split
+info: MartinInput/Split.lean:269:0: 'Martin.preserves_dominates' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MartinInput/Split.lean:270:0: 'Martin.borel_preserves_dominates' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3096/3156] Replayed Random
+info: MartinInput/Random.lean:262:0: 'Martin.exact_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MartinInput/Random.lean:263:0: 'Martin.borel_stable_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3099/3156] Replayed Regressive
+info: MartinInput/Regressive.lean:232:0: 'Martin.Sparse.sparse_coding' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MartinInput/Regressive.lean:233:0: 'Martin.borel_no_computable_label' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MartinInput/Regressive.lean:234:0: 'Martin.borel_regressive' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MartinInput/Regressive.lean:235:0: 'Martin.borel_comparable' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3101/3156] Replayed ML
+info: MartinInput/ML.lean:174:0: 'Martin.ML.good_of_miss' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MartinInput/ML.lean:175:0: 'Martin.ML.eventually_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3103/3156] Replayed RefineOpen
+info: MartinInput/RefineOpen.lean:198:0: 'Martin.ML.basis' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MartinInput/RefineOpen.lean:257:0: 'Martin.ML.good_relation' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3104/3156] Replayed Van
+info: MartinInput/Van.lean:117:0: 'Martin.ML.good_after_join' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MartinInput/Van.lean:118:0: 'Martin.ML.reverse_join' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3105/3156] Replayed LexMin
+info: MartinInput/LexMin.lean:140:0: 'Martin.Least.pick_meas' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MartinInput/LexMin.lean:141:0: 'Martin.Least.minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3106/3156] Replayed Marks
+info: MartinInput/Marks.lean:133:0: 'Martin.Mark.seed_mark' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MartinInput/Marks.lean:134:0: 'Martin.Mark.valid_meas' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3107/3156] Replayed Freeze
+info: MartinInput/Freeze.lean:108:0: 'Martin.Mark.freeze' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3108/3156] Replayed Cuts
+info: MartinInput/Cuts.lean:179:0: 'Martin.Cuts.distribution' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MartinInput/Cuts.lean:269:0: 'Martin.Cuts.transport' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3109/3156] Replayed Names
+info: MartinInput/Names.lean:126:0: 'Martin.Estimates.box_names' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MartinInput/Names.lean:127:0: 'Martin.Estimates.comparisons_ct' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3110/3156] Replayed Noisy
+info: MartinInput/Noisy.lean:119:0: 'Martin.Estimates.Pack.value_ct' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MartinInput/Noisy.lean:120:0: 'Martin.Estimates.Pack.sample_ct' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3111/3156] Replayed SampleDegree
+info: MartinInput/SampleDegree.lean:113:0: 'Martin.Estimates.Pack.stable_sample' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MartinInput/SampleDegree.lean:114:0: 'Martin.Estimates.Pack.sample_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3112/3156] Replayed Avoid
+info: MartinInput/Avoid.lean:141:0: 'Martin.Mark.borel_change_excludes' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3113/3156] Replayed RowShift
+info: MartinInput/RowShift.lean:207:0: 'Martin.Cuts.shift_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MartinInput/RowShift.lean:208:0: 'Martin.Cuts.shift_diffuse' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3114/3156] Replayed Rows
+info: MartinInput/Rows.lean:189:0: 'Martin.Rows.pre_mark' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3115/3156] Replayed AtomList
+info: MartinInput/AtomList.lean:128:0: 'Martin.Rows.thin_on_cone' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3116/3156] Replayed Successor
+info: MartinInput/Successor.lean:160:0: 'Martin.Rows.safe_last' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3117/3156] Replayed TestFns
+info: MartinInput/TestFns.lean:133:0: 'Martin.lc_bits' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3118/3156] Replayed Tails
+info: MartinInput/Tails.lean:174:0: 'Martin.Rows.mean_smooth' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3119/3156] Replayed Warp
+info: MartinInput/Warp.lean:168:0: 'Martin.Rows.Warp.chain' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3120/3156] Replayed RowLaw
+info: MartinInput/RowLaw.lean:78:0: 'Martin.RowLaw.send_avg' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3121/3156] Replayed Single
+info: MartinInput/Single.lean:171:0: 'Martin.Rows.Single.build' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3122/3156] Replayed Block
+info: MartinInput/Block.lean:111:0: 'Martin.Rows.warp_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3123/3156] Replayed Approx
+info: MartinInput/Approx.lean:109:0: 'Martin.tape_approx' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MartinInput/Approx.lean:110:0: 'Martin.split_atomless' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3124/3156] Replayed Probe
+info: MartinInput/Probe.lean:188:0: 'Martin.Rows.probe_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3125/3156] Replayed Mass
+info: MartinInput/Mass.lean:116:0: 'Martin.Estimates.Pack.mass_ct' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3126/3156] Replayed Contents
+info: MartinInput/Contents.lean:105:0: 'Martin.Estimates.body_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3127/3156] Replayed Scores
+info: MartinInput/Scores.lean:102:0: 'Martin.Estimates.realize' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MartinInput/Scores.lean:103:0: 'Martin.Estimates.score_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3128/3156] Replayed OneGate
+info: MartinInput/OneGate.lean:173:0: 'Martin.Gates.open_gate' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3129/3156] Replayed Gates
+info: MartinInput/Gates.lean:161:0: 'Martin.Gates.represent' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3130/3156] Replayed View
+info: MartinInput/View.lean:122:0: 'Martin.Gates.step_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3131/3156] Replayed Decode
+info: MartinInput/Decode.lean:111:0: 'Martin.Gates.seed_reports' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3132/3156] Replayed Survey
+info: MartinInput/Survey.lean:119:0: 'Martin.Estimates.Survey.predicts_of_share' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3162/3211] Replayed ProductFixed
+info: MartinInput/ProductFixed.lean:63:0: 'Martin.Estimates.fixed_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3163/3211] Replayed Equilibrium
+info: MartinInput/Equilibrium.lean:116:0: 'Martin.Estimates.Survey.has_solution' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MartinInput/Equilibrium.lean:147:0: 'Martin.Estimates.Survey.forecasts' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3164/3211] Replayed BestResponse
+info: MartinInput/BestResponse.lean:75:0: 'Martin.Estimates.Survey.protect_solution' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3165/3211] Replayed Success
+info: MartinInput/Success.lean:103:0: 'Martin.Estimates.Survey.success_cofinal' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3166/3211] Replayed Presentation
+info: MartinInput/Presentation.lean:75:0: 'Martin.Estimates.present' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3167/3211] Replayed Weak
+info: MartinInput/Weak.lean:115:0: 'Martin.Estimates.Forecast.weak_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3168/3211] Replayed Lots
+info: MartinInput/Lots.lean:164:0: 'Martin.Mixture.Lot.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3169/3211] Replayed Blend
+info: MartinInput/Blend.lean:101:0: 'Martin.Mixture.cross_lim' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MartinInput/Blend.lean:149:0: 'Martin.Mixture.small_blend' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3170/3211] Replayed Accuracy
+info: MartinInput/Accuracy.lean:135:0: 'Martin.Mixture.close_choice' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MartinInput/Accuracy.lean:136:0: 'Martin.Mixture.separate_choice' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3171/3211] Replayed Markers
+info: MartinInput/Markers.lean:119:0: 'Martin.Mixture.plan_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MartinInput/Markers.lean:167:0: 'Martin.Mixture.rules_exist' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3172/3211] Replayed Coding
+info: MartinInput/Coding.lean:127:0: 'Martin.Mixture.Rules.encode_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3173/3211] Replayed Transfer
+info: MartinInput/Transfer.lean:115:0: 'Martin.Mixture.pass' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MartinInput/Transfer.lean:116:0: 'Martin.Mixture.pass_second' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MartinInput/Transfer.lean:161:0: 'Martin.Mixture.propagate' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3174/3211] Replayed Capture
+info: MartinInput/Capture.lean:96:0: 'Martin.Mixture.same_answer' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MartinInput/Capture.lean:152:0: 'Martin.Mixture.sparse_predictions' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3177/3211] Replayed Weights
+info: MartinInput/Weights.lean:144:0: 'Martin.Rows.Probe.inverse_mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MartinInput/Weights.lean:145:0: 'Martin.Rows.Probe.moved_mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3178/3211] Replayed Runs
+info: MartinInput/Runs.lean:122:0: 'Martin.Rows.Trials.run_fresh' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3179/3211] Replayed Limit
+info: MartinInput/Limit.lean:109:0: 'Martin.Rows.Trials.graph_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MartinInput/Limit.lean:110:0: 'Martin.Rows.Trials.graph_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3180/3211] Replayed Likelihood
+info: MartinInput/Likelihood.lean:97:0: 'Martin.Rows.Trials.run_avg' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MartinInput/Likelihood.lean:98:0: 'Martin.Rows.Trials.inverse_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3181/3211] Replayed Control
+info: MartinInput/Control.lean:129:0: 'Martin.Rows.Trials.change' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MartinInput/Control.lean:130:0: 'Martin.Rows.Trials.F_pmp' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3182/3211] Replayed PairTrials
+info: MartinInput/PairTrials.lean:137:0: 'Martin.Rows.Trials.trial_mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3183/3211] Replayed Bias
+info: MartinInput/Bias.lean:101:0: 'Martin.Rows.Trials.lose_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3184/3211] Replayed Collision
+info: MartinInput/Collision.lean:114:0: 'Martin.Rows.Trials.no_collision' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MartinInput/Collision.lean:143:0: 'Martin.Rows.Trials.diffuses' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3185/3211] Replayed Exclusion
+info: MartinInput/Exclusion.lean:131:0: 'Martin.Rows.safe' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MartinInput/Exclusion.lean:132:0: 'Martin.Rows.borel_safe' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3186/3211] Replayed Readings
+info: MartinInput/Readings.lean:45:0: 'Martin.Rows.borel_list' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MartinInput/Readings.lean:46:0: 'Martin.Rows.borel_below_mark' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3187/3211] Replayed BorelPartI
+info: MartinInput/BorelPartI.lean:87:0: 'Martin.presented_list' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MartinInput/BorelPartI.lean:88:0: 'Martin.borel_partI' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3188/3211] Replayed MartinBorel
+info: MartinInput/MartinBorel.lean:39:0: Martin.martin_borel (f : (ℕ → Bool) → ℕ → Bool) (hf : Measurable f)
+  (hi : ∀ (x y : ℕ → Bool), bits x ≡ᵀ bits y → bits (f x) ≡ᵀ bits (f y)) :
+  (∃ b y, ∀ (x : ℕ → Bool), bits b ≤ᵀ bits x → bits (f x) ≡ᵀ bits y) ∨
+    ∃ b, ∀ (x : ℕ → Bool), bits b ≤ᵀ bits x → bits x ≤ᵀ bits (f x)
+info: MartinInput/MartinBorel.lean:40:0: 'Martin.martin_borel' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3206/3211] Replayed CheckBorel
+info: MartinInput/CheckBorel.lean:11:0: def Reference.BorelResult : Prop :=
+∀ (f : Real → Real),
+  Measurable f →
+    (∀ (x y : Real), TuringEquivalent (oracle x) (oracle y) → TuringEquivalent (oracle (f x)) (oracle (f y))) →
+      (∃ b y, ∀ (x : Real), TuringReducible (oracle b) (oracle x) → TuringEquivalent (oracle (f x)) (oracle y)) ∨
+        ∃ b, ∀ (x : Real), TuringReducible (oracle b) (oracle x) → TuringReducible (oracle x) (oracle (f x))
+info: MartinInput/CheckBorel.lean:12:0: Martin.martin_borel (f : (ℕ → Bool) → ℕ → Bool) (hf : Measurable f)
+  (hi :
+    ∀ (x y : ℕ → Bool),
+      TuringEquivalent (Martin.bits x) (Martin.bits y) → TuringEquivalent (Martin.bits (f x)) (Martin.bits (f y))) :
+  (∃ b y,
+      ∀ (x : ℕ → Bool),
+        TuringReducible (Martin.bits b) (Martin.bits x) → TuringEquivalent (Martin.bits (f x)) (Martin.bits y)) ∨
+    ∃ b,
+      ∀ (x : ℕ → Bool),
+        TuringReducible (Martin.bits b) (Martin.bits x) → TuringReducible (Martin.bits x) (Martin.bits (f x))
+info: MartinInput/CheckBorel.lean:13:0: 'Reference.borel_checked' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [3208/3211] Built FourExampleStatement
+✔ [3209/3211] Built DncExampleCheck
+ℹ [3210/3211] Built FourConsequences
+info: FourConsequences.lean:16:0: FourDNC.cone_checked : FourStatement.ConeDichotomy
+info: FourConsequences.lean:17:0: FourDNC.upper_checked : FourStatement.FiniteUpperBounds
+info: FourConsequences.lean:18:0: FourDNC.trichotomy_checked : FourStatement.Trichotomy
+info: FourConsequences.lean:19:0: FourDNC.corollary_11_1 {B : SacksChecks.Tape} {f : SacksChecks.Tape → SacksChecks.Tape} (Φ : Numbering)
+  (hf : Measurable f) (hi : InvariantOn B (SacksChecks.Effective.augmented f)) :
+  Xor' (OnCone fun x => SacksChecks.Effective.Oracle.degree (f x) ≤ SacksChecks.Effective.Oracle.degree x)
+    (OnCone fun x => Avoid Φ x (SacksChecks.Effective.join x (f x)))
+info: FourConsequences.lean:20:0: FourDNC.corollary_11_2 {B : SacksChecks.Tape} {f : SacksChecks.Tape → SacksChecks.Tape} (hf : Measurable f)
+  (hi : InvariantOn B (SacksChecks.Effective.augmented f))
+  (hl : OnCone fun x => ¬SacksChecks.Effective.Oracle.degree (f x) ≤ SacksChecks.Effective.Oracle.degree x) :
+  Subcone B fun x =>
+    ∀ (z : SacksChecks.Tape),
+      FiniteREA x z →
+        SacksChecks.Effective.Oracle.degree (SacksChecks.Effective.join x (f x)) ≤
+            SacksChecks.Effective.Oracle.degree z →
+          SacksChecks.Effective.Oracle.degree (SacksChecks.Effective.jump x) ≤ SacksChecks.Effective.Oracle.degree z
+info: FourConsequences.lean:21:0: FourDNC.finite_endpoint {B : SacksChecks.Tape} {f : SacksChecks.Tape → SacksChecks.Tape} (hf : Measurable f)
+  (hi : InvariantOn B (SacksChecks.Effective.augmented f))
+  (h :
+    ∀ (x : SacksChecks.Tape),
+      SacksChecks.Effective.Oracle.degree B ≤ SacksChecks.Effective.Oracle.degree x →
+        SacksChecks.Effective.Oracle.degree x ≤ SacksChecks.Effective.Oracle.degree (f x) ∧
+          SacksChecks.Effective.Oracle.degree (f x) ≤
+              SacksChecks.Effective.Oracle.degree (SacksChecks.Effective.jump x) ∧
+            FiniteREA x (f x)) :
+  Xor' (Subcone B fun x => SacksChecks.Effective.Oracle.degree (f x) = SacksChecks.Effective.Oracle.degree x)
+    (Subcone B fun x =>
+      SacksChecks.Effective.Oracle.degree (f x) = SacksChecks.Effective.Oracle.degree (SacksChecks.Effective.jump x))
+info: FourConsequences.lean:22:0: FourDNC.corollary_13_1 {B : SacksChecks.Tape} {f : SacksChecks.Tape → SacksChecks.Tape} (Φ : Numbering)
+  (hf : Measurable f) (hi : InvariantOn B f) :
+  (ConstantDegree f ∨ IdentityDegree f ∨ StrictDNC Φ f) ∧
+    ¬(ConstantDegree f ∧ IdentityDegree f) ∧ ¬(ConstantDegree f ∧ StrictDNC Φ f) ∧ ¬(IdentityDegree f ∧ StrictDNC Φ f)
+info: FourConsequences.lean:23:0: FourDNC.superlow_example (Φ : Numbering) (x : SacksChecks.Tape) :
+  ∃ z,
+    (DNC Φ x fun e => (z e).toNat) ∧
+      TruthTable (SacksChecks.Effective.jump (SacksChecks.Effective.join x z)) (SacksChecks.Effective.jump x) ∧
+        SacksChecks.Effective.Oracle.degree x < SacksChecks.Effective.Oracle.degree (SacksChecks.Effective.join x z) ∧
+          SacksChecks.Effective.Oracle.degree (SacksChecks.Effective.join x z) <
+              SacksChecks.Effective.Oracle.degree (SacksChecks.Effective.jump x) ∧
+            Avoid Φ x (SacksChecks.Effective.join x z) ∧ ¬FiniteREA x (SacksChecks.Effective.join x z)
+info: FourConsequences.lean:24:0: FourDNC.example_checked : PageOne.LowExample
+info: FourConsequences.lean:26:0: 'Martin.borel_cone' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: FourConsequences.lean:27:0: 'Martin.martin_borel' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: FourConsequences.lean:28:0: 'FourDNC.finite_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: FourConsequences.lean:29:0: 'FourDNC.cone_checked' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: FourConsequences.lean:30:0: 'FourDNC.upper_checked' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: FourConsequences.lean:31:0: 'FourDNC.trichotomy_checked' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: FourConsequences.lean:32:0: 'FourDNC.level_step_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: FourConsequences.lean:33:0: 'FourDNC.finite_rea_complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: FourConsequences.lean:34:0: 'FourDNC.finite_rea_pointwise' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: FourConsequences.lean:35:0: 'FourDNC.nce_level' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: FourConsequences.lean:36:0: 'FourDNC.corollary_11_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: FourConsequences.lean:37:0: 'FourDNC.corollary_11_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: FourConsequences.lean:38:0: 'FourDNC.finite_endpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: FourConsequences.lean:39:0: 'FourDNC.finite_no_middle' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: FourConsequences.lean:40:0: 'FourDNC.nce_no_middle' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: FourConsequences.lean:41:0: 'FourDNC.corollary_13_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: FourConsequences.lean:42:0: 'FourDNC.Basis.choose_low' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: FourConsequences.lean:43:0: 'FourDNC.superlow_example' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: FourConsequences.lean:44:0: 'FourDNC.example_checked' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully.

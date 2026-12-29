@@ -1,0 +1,490 @@
+% A mathematical review and reading guide. Standalone source for TeX.
+\documentclass[12pt,letterpaper]{article}
+\usepackage[letterpaper,left=1.02in,right=1.02in,top=1.05in,bottom=1.02in]{geometry}
+\usepackage{amsmath,amssymb,xcolor}
+\definecolor{ink}{HTML}{152D43}
+\definecolor{teal}{HTML}{006860}
+\definecolor{gray}{HTML}{385569}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,
+ pdftitle={Four permutations and diagonal noncomputability. Proof review and Lean guide}]{hyperref}
+\newcommand{\head}[1]{\par{\fontsize{19}{23}\selectfont\bfseries\color{ink}\raggedright #1\par}\vspace{3pt}}
+\newcommand{\subh}[1]{\par\vspace{3pt}{\large\bfseries\color{teal}#1\par}}
+\newcommand{\topic}[1]{\textbf{\color{ink}#1.}\enspace}
+\newcommand{\code}[1]{{\small\ttfamily\color{gray}#1}}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Cant}{2^{\N}}
+\newcommand{\res}{\mathbin{\upharpoonright}}
+\newcommand{\eqT}{\equiv_{\mathrm T}}
+\newcommand{\leT}{\leq_{\mathrm T}}
+\newcommand{\nleT}{\nleq_{\mathrm T}}
+\newcommand{\ltT}{<_{\mathrm T}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\DNC}{\operatorname{DNC}}
+\newcommand{\Av}{\operatorname{Avoid}}
+\newcommand{\CC}{\mathcal C}
+\newcommand{\rea}{\mathrm{REA}}
+\newcommand{\note}[1]{\par\medskip{\raggedright\textcolor{teal}{\bfseries Lean}\enspace #1\par}}
+\newcommand{\markeq}[1]{\tag{#1}}
+\ifdefined\GuideOverlay\pagestyle{empty}\else\pagestyle{plain}\fi
+\raggedbottom
+\setlength\parindent{0pt}
+\setlength\parskip{5.5pt}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{3pt}
+\setlength{\belowdisplayshortskip}{4pt}
+\setlength{\emergencystretch}{1em}
+\linespread{1.058}
+\begin{document}
+{\fontsize{22}{26}\selectfont\bfseries\color{ink}\raggedright
+Four permutations and\\diagonal noncomputability\par}
+{\large\color{teal}\bfseries Proof review and Lean guide \enspace / \enspace 27 December 2026 draft\par}
+\medskip
+
+\topic{Verdict} The proof of Theorems A and B is sound. In particular, the answer to
+Sacks's degree-invariant Post problem is \textbf{negative}. If one c.e.\ operator
+$X\mapsto W^X_i$ preserves Turing degrees, then it cannot satisfy
+\[
+               X\ltT W^X_i\ltT X'
+\]
+at every input on a Turing cone. The argument also rules out a Borel choice of a
+relative c.e.\ set of intermediate degree when the enumeration index is allowed
+to vary with $X$ and the output degree is invariant there.
+
+\subh{What is quantified}
+For $f\colon\Cant\to\Cant$, write $Y_X=X\oplus f(X)$, with $X$ in the even
+positions. Fix an acceptable oracle numbering $\Phi$. Write $\Av(X,Y)$ if
+some total $d\leT Y$, with values in $\N$, satisfies
+\[
+        \Phi^X_e(e)\downarrow=m \quad\Longrightarrow\quad d(e)\ne m
+        \qquad\text{for every } e,m .
+\]
+The four coordinate permutations are fixed first. For each $B$, one product
+law $\mu$ gives full mass to $\CC_B=\{X:B\leT X\}$. For every Borel $f$ with
+$Y_{PX}\eqT Y_X$ for the four $P$ on $\CC_B$, exactly one of the events below has full mass.
+\[
+ E_0=\{X:f(X)\leT X\}, \qquad E_1=\{X:\Av(X,Y_X)\}.
+\]
+The law precedes $f$. Each $f$ may have its own null set. On the second side the
+program computing $d$ may depend on $X$. Equivalence at the four generators
+requires no uniform indices.
+
+\subh{What Lean checked}
+The proof establishes the dichotomy, then gives a direct relative completeness
+argument for c.e.\ upper bounds. The cone consequences invoke results from
+the supplied Martin-Borel archive. The formalization gives separate proofs of
+the finite REA criterion, the bounded-change consequence and the example on the
+last page. Pages 2--6 below check the manuscript's argument and explain where
+the implementation differs. Pages 7--8 give details of the additional proofs.
+
+\note{Start with \code{FourStatement.lean} and \code{FourPageOne.lean}.
+In \code{FourDNC.page\_one}, the same law works for all acceptable
+numberings. The optional cone claims have a separate statement
+in \code{FourConeStatement.lean}.}
+
+\newpage
+\head{One law and one translator}
+\topic{Coordinates and Borel events, pp.\ 2--3}
+For each of the two copies of $\mathbb Z\times\N$, shift the first coordinate
+by one and exchange row zero with its complement via a computable bijection.
+Reading the old position at the inverse image gives the shift by $-1$ in code.
+The conjugate $a^i b a^{-i}$ swaps row $i$ with its complement. Denote the two
+actions of this involution by $T_i,S_i$. Every input has the degree of each
+of its translates. Invariance on the cone therefore extends to inverse letters
+and words. Lean also uses the Borel extension $g=f$ on $\CC_B$, $g(X)=X$
+elsewhere. Restricting the successful set back to the cone costs zero mass.
+
+Both events are Borel by countable quantification over programs and finite
+witnesses for convergence. If $X\leT Z$, compiling the reduction gives indices $j(e)$ with
+$\Phi^Z_{j(e)}(j(e))\simeq\Phi^X_e(e)$. Thus avoidance passes down in the first
+input and up in the second. This proves invariance of $E_1$. For $E_0$, use
+$Y_X\leT X\iff f(X)\leT X$. They are disjoint by diagonalization.
+
+\subh{The fixed point and the name}
+The bits in column $k$ are independent with common bias $p_k$ and the even
+columns encode $B$. At stage $s$ the probability of each bounded diagonal
+outcome is continuous in the biases. Brouwer on finite cubes and compactness
+give the required majorants. For fixed $e$, every finite sum of the weights
+is at most one, by disjointness. For domination, first hold a test stage $t$
+fixed while taking a subsequential limit with $s\ge t$, then let $t$ increase.
+No continuity of an unbounded halting probability is required.
+
+Lean reserves weights for every natural outcome and additional coordinates for
+clopen probabilities. These extra equations are continuous and independent of
+$f$. A sample computes the biases almost surely. With $2^{L+k+3r}$ trials,
+the chance of error above $2^{-r}$ is at most $2^{-L-k-r}/4$. Summing over
+$k,r$ gives $2^{-L}$. The event that every $L$ fails is null. One integer
+$L$ suffices as advice for all precisions.
+
+\subh{Uniformity, pp.\ 4--6}
+The row variance bound is $4q(1-q)/d$, also for deterministic columns.
+For each nonempty support the row fractions sum to at most one and are
+complemented by the corresponding exchanges. After reindexing the
+expanded square the coefficients contribute at most $2d\|F\|_2^2+
+\|G\|_2^2/2$ in the notation of p.\ 4. No variance is divided out.
+For $d>4$ the bound forces invariant events to have probability zero or one.
+On the second track a set of mass $q\le1/16$ has at least $512$ hits among
+$4096$ exchanges with probability at most $q/4$. The finite clopen lookup
+selects the whole tuple of forward and reverse programs together. Both lookups recover the same input, undoing $S_i$ before reverse lookup.
+
+\note{\code{DncFoundation.lean} contains the variance, finite lookup and padding
+proofs. \code{DncFixed.lean} and \code{DncName.lean} implement the product parameter
+and its recovery.}
+
+\newpage
+\head{Recovering the joint law}
+\topic{Why the translator works for all rows}
+Put $\xi=2^{-20}$. The finite lookup fails on a set $U$ of mass below
+$\xi$. A branch first translates forward, recurses on the shorter word, then
+translates back. Commutation puts the reverse lookup at the correct endpoint.
+A strict majority of all $4096$ branches suffices for each bit. Divergent
+branches cannot prevent a correct majority from being recognized.
+
+For a fixed word, induction gives a failure bound of $4\xi$. The two
+endpoints cost at most $2\xi$, and the child failures cost at most
+$4\xi/4$. A sum of this constant bound over all words would not suffice.
+
+Closing $U$ under the $512$-hit operation gives a set $H$ of mass at most
+$4\xi/3$. Off $H$ at both endpoints, fewer than $1024$ branches hit $H$
+at either endpoint. Failure after one extra identity letter therefore requires
+at least $1024$ failed children with endpoints outside $H$. Each padding
+step reduces the remaining failure bound by a factor of four. After $i+1$
+steps for row $i$, the common discarded mass is bounded by
+\[
+           4\xi/3 + \sum_{i\ge0} 4\xi\,4^{-i-1}=8\xi/3<10^{-5}.
+\]
+The resulting program $L$ translates $Y_X$ to $Y_{T_iX}$ whenever
+$X,T_iX\in K$. It receives no membership test for $K$.
+
+\subh{Estimating all clopens, p.\ 7}
+Write $\rho_j$ for a clopen probability of $(X,Y_X)$ and $\alpha_j$ for
+$1000\rho_j$ rounded to the nearest integer, ties down. A clopen test on
+the pair pulls back to a clopen test on $Y_X$ via $Y\mapsto
+(\operatorname{evens}Y,Y)$. Thus the two ways of coding the joint law agree.
+
+The draft's wait for $0.9995d$ responses is justified by the bound on missing
+endpoints. Its total error is at most $0.0008$. In Lean, the list size is
+$2^{j+40}$. The probability of sampling error at least $10^{-4}$ is at most
+$2^{-j-13}$. Apply this to $K^c$, the test and its complement, and sum
+over $j$. The common good set has mass greater than $0.99$.
+
+Let $p^+,p^-$ count positive and negative answers divided by the full list
+size. Each differs from its target by less than $0.0003$. Search for a
+digit $b$ between $0$ and $1000$ satisfying
+\[
+              b<1000p^+ + 0.8,\qquad 1000-b<1000p^- + 0.8 .
+\]
+Both inequalities have finite witnesses. The true rounded digit passes.
+Any passing digit is less than $1.1$ units from $1000\rho_j$, hence at
+most one integer step from $\alpha_j$.
+
+\note{\code{lemma\_4\_1} and \code{lemma\_6\_1} in \code{DncDetails.lean}
+give one index apiece for all rows or all tests.}
+
+\newpage
+\head{Reconstruction and the hard name}
+\topic{The order of choices, pp.\ 7--8}
+Fix an oracle $A$ that estimates all joint probabilities to error at most
+$0.01$. In each round, the sample size is fixed in advance. Next $A$ alone
+selects the bounded computation stage and a clopen prediction table. Only
+then does one vary $X$. Consequently the set of inputs on which the table is
+wrong is fixed when the variance bound is applied. Searching for the table
+with access to $X$ as well would invalidate that step.
+
+For any finite list, bounded success for each translator eventually has
+probability above $0.995$. A common bound exists by finiteness. Approximate
+the required prefix of the output by a clopen table, losing at most $0.001$.
+The draft tests a mean. Lean may require each of the finitely many estimated
+probabilities to exceed $0.98$ because the same table and bound work for all
+of them. Every selected test then has true probability greater than $0.97$.
+The implementation predicts the odd bits and reads the even bits exactly.
+
+\subh{Why a computation can safely wait}
+The union of $K^c$ with table error has probability below $0.031$. Off
+summably small sampling exceptions, its frequency is below $0.131$ in the
+draft and below $1/16$ with Lean's sample sizes. For $X\in K$, any completed
+vote at a good endpoint is correct, since $T_i^2$ is the identity. A strict
+majority of the full list cannot be wrong.
+
+By measure preservation, the mean passing fraction exceeds $0.97$. For
+$S=\{X:\text{the fraction is above }3/4\}$ we have
+$0.97<3/4+\mu(S)/4$, hence $\mu(S)>0.88$. Every tail union has mass at least $0.88$,
+so the same holds for the limsup. Removing $K^c$ and all sampling exceptions
+still leaves positive mass. Infinitely many rounds then have a correct
+majority. Interleaving them computes any requested bit. No independence
+between rounds is needed.
+
+\subh{Eliminating the extra oracle}
+Assume $E_0$ is null. For almost every $X$, the sample computes a name for
+the parameter but cannot compute $Y_X$. If a positive-measure set of oracles $A$ enabled the reduction
+$Y_X\leT A\oplus X$, one fixed program would work on a positive set $V$. Choose a
+clopen $C$ with $\mu(C\cap V)>\mu(C)/2$. For each bit, search for finite
+halting evidence of one answer on more than half of $C$. Strict comparisons
+are semidecidable using $X$'s name. The right answer eventually passes and a
+wrong answer cannot pass.
+
+Fubini applied to $Y_X\leT A\oplus X$ now gives an $A$ that computes a name
+but cannot make the estimates. There is no measurable choice of programs to
+justify. Lean uses $C$ directly, so the draft's refinement to one cylinder is
+optional.
+
+\note{\code{lemma\_6\_2\_on\_cone} and \code{lemma\_7\_1\_on\_cone} use
+rational estimates. In \code{DncVote} one may vote on individual bits since
+the same bad endpoints account for all wrong answers in the round.}
+
+\newpage
+\head{Packing and the adaptive length}
+\topic{A light ball must exist, p.\ 9}
+Let $D=\{0,\ldots,1000\}$ and $B_r(w)$ denote the coordinatewise radius-$r$
+ball of words of the same length as $w$. Fix $e$, put $\varepsilon=2^{-e-4}$,
+and write $W_n$ for the diagonal weights on $D^n$. For $n\ge1$ put
+\[
+           c_n=2^{-n}+W_n(D^n), \qquad \sum_{n\ge1} c_n\le 2 .
+\]
+Call $w\in D^n$ heavy if $W_n(B_3(w))\ge\varepsilon c_n$. At most
+$1/\varepsilon$ heavy centers can be pairwise separated by more than six
+in sup norm at one level. The radius-three balls are disjoint and $c_n>0$,
+even if the diagonal assigns no weight to that length.
+
+Suppose all prefixes of $\alpha$ are heavy. The draft uses compactness of
+the class of such paths. Its finite-cover search is sound because a violation
+is a strict inequality and a missing digit defines a compact slice of the
+complement. A span of twelve gives error at most $6.5/1000$ after rounding.
+
+\subh{A finite proof used by Lean}
+There is an advice length $L$ such that for each $j$ some level
+$n\ge\max(L,j+1)$ has the following property. Every heavy center extending
+$\alpha\res L$ is within six of $\alpha_j$ at $j$. Otherwise, given $L$,
+one could choose a single coordinate $j$ producing a far heavy center at
+\emph{every} sufficiently large level. Increase $L$ past that coordinate
+and repeat. At a common sufficiently large level the centers are separated
+at the earlier witness coordinates, contradicting the packing bound.
+
+Store $\alpha\res L$. Search over pairs $(n,b)$, requiring every candidate
+extending the stored prefix either to be within six of $b$ at $j$ or to be
+certifiably light. The pair with $b=\alpha_j$ works at a suitable level.
+Since the true prefix is heavy, any successful $b$ is accurate. This would
+give the forbidden estimates from the hard name.
+
+\subh{The search on p.\ 10}
+The estimator gives $z$ within one of $\alpha$. On input $e$, search for
+$W_n(B_2(z\res n))<\varepsilon c_n$ and return the code of $z\res n$. The two inclusions are
+\[
+ B_1(\alpha\res n)\subseteq B_2(z\res n)\subseteq B_3(\alpha\res n).
+\]
+The right inclusion guarantees termination. The left guarantees that every
+selected length satisfies $W_n(B_1(\alpha\res n))<\varepsilon c_n$. Since
+$z\res n$ lies in that radius-one ball, all agreements at
+$e$ lie in one fixed union of diagonal events, of mass at most $2\varepsilon$.
+Summing over $e$ costs at most $1/4$. This leaves mass greater than $0.74$
+for $E_1$, and the zero--one law gives full mass.
+
+\note{\code{finite\_packing}, \code{read\_heavy}, \code{err\_bound},
+\code{diagonal\_search} and \code{positive\_dnc} implement these steps.}
+
+\newpage
+\head{From avoidance to Sacks's problem}
+\topic{Relative completeness, p.\ 11}
+Suppose $A$ is c.e.\ in $X$ and $d=\Psi^{X\oplus A}$ is $\DNC(X)$.
+Let $A_s$ be increasing finite-stage approximations. For each $k$, the join
+sees a finite successful computation of $d(k)$ and can wait for $A_s$ to agree
+with $A$ below its use. After this stage $t(k)$ the computation has the same
+answer. In the draft $t(k)$ also bounds the time for that computation.
+
+Compile $j(n)$ for an $X$-program that, on input $k$, waits for $n$ to enter
+$X'$ and then gives the stage approximation at $k$. If the first entry were
+at or after $t(j(n))$, the program would give $d(j(n))$ on its own index.
+Thus the join decides the jump by a finite test. The compiler takes $n$
+as a parameter and the program receives its diagonal argument as input.
+
+Lean uses the graph of the stage computation. It allows any successful stage
+at which $n$ has entered. If $n$ is absent by the settling bound and ever
+enters, \emph{all} such answers agree with the true value. The same contradiction
+works. This proves the claim even with an arbitrary relative c.e.\ target
+in place of the jump.
+
+\subh{Theorem B and the pointwise strengthening}
+The map $X\mapsto W_i^X$ is Borel. On the upper side of Theorem A, for
+each successful $X$ and every $A$ c.e.\ in $X$,
+\[
+        f(X)\leT X\oplus A\quad\Longrightarrow\quad X'\leT X\oplus A .
+\]
+Taking $A=f(X)$ proves Theorem B in the c.e.\ case. When $X\leT f(X)$,
+the join has the degree of $f(X)$. Strict intermediacy then contradicts
+either almost-sure alternative. Degree invariance of the output implies
+the required invariance of the join. The same argument works when just the
+index witnessing relative enumerability varies arbitrarily with $X$, provided
+the map $f$ is Borel.
+
+\subh{What uses the supplied archive, pp.\ 12 and 14}
+With only four symmetries, failure of the lower side on a cone gives cofinally
+many successes by raising the base. With full degree invariance of $Y_X$,
+apply the \href{https://annals.math.princeton.edu/1975/102-2/p06}{Borel cone theorem} first to $E_0$, then to $E_1$
+if necessary. Intersect with the original cone before using global invariance.
+Cofinality rules out a cone of failures. This proves Corollary 11.1.
+The finite criterion on the next page gives Corollary 11.2.
+
+For Corollary 13.1, apply Borel Part I to $g(X)=f(B\oplus X)$ when $f$ is
+degree invariant above $B$. On that cone its degree agrees with that of $f$.
+Apart from constant degree, Part I gives $X\leT f(X)$ on a cone. Corollary
+11.1 then gives equality or strict increase with diagonal avoidance. The three
+cases exclude one another by strictness of the jump and diagonalization.
+
+\newpage
+\head{Finite REA upper bounds}
+\topic{A direct proof of the criterion}
+The finite-level input to Corollary 11.2 is the relativized criterion of
+\href{https://www.cambridge.org/core/journals/journal-of-symbolic-logic/article/abs/recursively-enumerable-sets-modulo-iterated-jumps-and-extensions-of-arslanovs-completeness-criterion/442847F4C39C9FF5A98F86454BD7A6E9}{Jockusch, Lerman, Soare and Solovay, Theorem 5.15}.
+Here is the argument formalized in the package. Write $Z_0=X$ and
+$Z_{i+1}=Z_i\oplus W^{Z_i}_{u_i}$, with fixed enumeration indices. Suppose
+$Y=Z_n$ does not compute $J=X'$ but computes a total function $d=\Psi^Y$.
+Fix an increasing $X$-computable enumeration $(J_s)$ of $J$.
+
+\subh{Certificates for candidate oracles}
+A proposed top oracle $z$ determines the lower tapes by successive even
+projections. Require its bottom tape to be $X$. A check $(b,s)$ with $s\ge b$
+compares the first $b$ bits of every odd tape with its enumeration on the
+tape immediately below, using only witnesses with stage and use at most $s$.
+For the true top and any fixed $b$ this check succeeds at all large stages.
+
+A route of length $k$ with starting bound $b$ and markers $w_0,\ldots,w_{k-1}$
+consists of a check $(b,s)$, followed, if $k>0$, by evidence that $w_0$
+is absent from $J_s$ and present in $J_r$, and then a route for the remaining
+markers starting at $r$. Its last check has a final stage $t$.
+
+\topic{Uniqueness}
+Two length-$n$ routes with the same markers and bottom tape, starting at
+$b,b'$, force their top tapes to agree below $\min(b,b')$. Induct on the
+height. For height zero the tapes coincide. Otherwise the first check times
+$s,s'$ are both below both entry witnesses $r,r'$. Project the two tails
+down one level. By induction the lower tapes agree below $\min(r,r')$.
+A positive top enumeration witnessed at $s$ therefore transfers to the other
+lower tape and is recognized at its next check, whose bound is $r'$.
+The reverse transfer is symmetric. This gives agreement of odd bits below
+$\min(b,b')$ and hence of the joins.
+
+\subh{Forcing the diagonal computation}
+Compile $j(w)$ for a program that on input $e$ searches for a candidate $z$
+and a finite witness of $\Psi^z(e)=m$ with a length-$n$ route starting at the
+use of this witness. The search is c.e.\ in $X$ because each added tape
+needs only finite bits. Uniqueness transfers the shorter witness between any
+two successes, so the answers coincide.
+
+For every suffix $v$ and $k\le n$, there is a list $w$ ending in
+$v$ after $k$ initial markers, with a computation of $\Psi^Y(j(w))$ and a
+length-$k$ route starting at its use.
+For $k=0$ use totality. For the step, search in $Y$ for such evidence with
+suffix $a::v$ and $a\notin J_t$. This succeeds for all $a\notin J$.
+If it failed on all of $J$, the search would enumerate the complement of
+$J$ relative to $Y$, making $J$ decidable there. Take a success with $a\in J$.
+Append its entry and a later check, retaining the same $w$. At $k=n$ the diagonal program
+therefore returns $d(j(w))$. No such $d$ can be $\DNC(X)$.
+
+\note{See \code{DncRoute}, \code{DncProject}, \code{DncMarkers} and
+\code{DncFiniteREA}. The theorem \code{finite\_rea\_complete} includes height zero.}
+
+\newpage
+\head{Finite changes and the last example}
+\topic{From $n$ changes to $n$ relative enumerations}
+For the finite case of \href{https://www.cambridge.org/core/journals/journal-of-symbolic-logic/article/abs/pseudo-jump-operators-ii-transfinite-iterations-hierarchies-and-minimal-covers/49A15AC9454EC1D8C81FD6A32AF2D40F}{Jockusch and Shore, Theorem 1.6},
+let $a(j,s)$ be an $X$-computable binary approximation beginning at zero
+and converging to $A(j)$ with at most $n$ changes. Let $F_k(j,s)$ mean that
+an alternating subsequence of length $k+1$ ends at $s$. Form
+\[
+       D_k=\{(j,s): F_k(j,s)\text{ and }a(j,s)\ne A(j)\}.
+\]
+Then $D_n$ is empty, since disagreement with the limit would force another
+change. To enumerate $D_k$ from $X\oplus D_{k+1}$, require $F_k(j,s)$
+and search for a $t>s$ with changed value and $(j,t)\notin D_{k+1}$.
+The change witnesses $F_{k+1}(j,t)$, so the negative test says that the new
+value is final. Conversely, if the old value is wrong, a sufficiently late
+$t$ works. All the $D_k$ are below $X\oplus A$ and $D_0$ at stage zero
+recovers $A$. The tower adding $D_{n-1},\ldots,D_0$ has precisely the
+degree of $X\oplus A$.
+
+With Corollary 11.2 this excludes a strictly intermediate degree throughout a
+cone, even for a varying finite $n$. Under the closed bounds
+$X\leT f(X)\leT X'$ and finite REA degree, one of the two endpoints holds
+on a subcone. The proof never requires a measurable choice of towers.
+
+\subh{Diagonal avoidance alone does not imply completeness}
+Fix $X$. The binary functions $z$ with no diagonal violation form a nonempty
+effectively closed class relative to $X$. Each violation has a finite witness
+and at most one bit is forbidden at a coordinate. Lean proves the required
+\href{https://projecteuclid.org/journals/notre-dame-journal-of-formal-logic/volume-56/issue-2/Weak-Truth-Table-Degrees-of-Structures/10.1215/00294527-2864298.pdf\#page=9}{truth-table low basis statement} directly.
+
+At jump question $e$, keep only the members with $(X\oplus z)'(e)=0$ if
+that still leaves a nonempty class. Otherwise every remaining member has
+answer one. Emptiness after finitely many such restrictions is c.e.\ in $X$
+by a finite clopen subcover, so one question to $X'$ decides it. For any
+fixed $e$, all possible answer histories form a finite tree which expands to
+a truth table. Compactness gives a member $z$ satisfying every decision.
+For $Z=X\oplus z$ this yields
+\[
+       X\ltT Z\ltT X',\qquad Z'\leq_{\rm tt}X',\qquad \Av(X,Z).
+\]
+Indeed $Z$ computes a relative DNC function and $Z\ltT Z'\leT X'$.
+The finite criterion also gives that $Z$ has no finite REA degree over $X$.
+The existence assertion makes no invariant selection of such a $Z$.
+
+To preserve truth-table reducibility, translate each diagonal jump question
+for $Z$ to a single question about its internal jump. Then translate each query
+about the internal jump of $X$ to one about its diagonal jump by computable
+specialization. The whole list is computed before any answers.
+
+\note{See \code{nce\_level}, \code{finite\_endpoint} and \code{Basis.choose\_low}.
+In \code{DncExampleCheck}, \code{example\_checked} uses the same numbering for
+both jumps and the binary diagonal test.}
+
+\newpage
+\head{How to check the formalization}
+The core target is \code{FourPermutationsDNC}. It builds without the optional
+Martin-Borel project. Both use Lean 4.21.0 and the pinned mathlib 4.21.0
+release. The module \code{DncFoundation} extracts the computation, fixed-point
+and measure-theoretic tools of the earlier local development. Its previous
+Sacks conclusions and the earlier c.e.\ dichotomy have been removed.
+
+\subh{Statements to inspect first}
+\topic{Theorems A and B}
+\code{PageOne.TheoremsAB} in \code{FourPageOne} specifies each permutation
+in coordinates. It defines $W_i^X$ and $X'$ by halting and gives $d$ natural
+values. The statement includes a proof obligation that the class of numberings
+is nonempty. In \code{DncPageOne}, \code{page\_one} proves this statement.
+The proof shows that the four maps are distinct and that each direction is
+primitive recursive. The parameter compiler need only be computable.
+
+\topic{A second formulation}
+\code{FourStatement} uses mathlib alone. Its predicate \code{Avoid} asks to avoid
+each partial $X$-computable function by some total $Y$-computable function.
+Take the universal diagonal for one direction. For the other, compile each
+given function at each input into a program ignoring its argument.
+See \code{avoid\_intrinsic} in \code{DncReference}.
+
+\topic{Sacks's problem}
+\code{negative\_sacks} expresses incompleteness by a relative c.e.\ set outside
+the output degree's lower cone. Such a witness exists exactly when the output
+fails to compute $X'$. See \code{sacks\_post} for the fixed-index problem.
+
+\topic{Optional results}
+\code{FourConeStatement} imports only \code{FourStatement}.
+\code{FourConeCheck} proves the three statements. The theorem \code{finite\_iff}
+identifies the list representation with a literal sequence of successive
+joins. The modules \code{DncCone} and \code{DncPartI} use \code{Martin.borel\_cone}
+and \code{Martin.martin\_borel}, respectively. In the working copy of the archive,
+the namespace \code{SacksChecks} was renamed \code{MartinArchiveChecks} to prevent
+collisions. Its source credits are in \code{MartinInput/NOTICE.md}.
+
+\subh{Verification and scope}
+In the full directory, run \code{lake exe cache get} followed by
+\code{lake build FourPermutationsDNC} for the core and
+\code{lake build FourConsequences MartinProofs} for the additional results.
+
+The kernel replay checks all safe, nonpartial project declarations against
+the imported libraries. Lean4Lean starts from an empty environment and
+follows selected proofs through their imports. The dependencies use only
+\code{propext}, \code{Classical.choice} and \code{Quot.sound}.
+
+The proof uses ordinary classical Lean with mathlib. Formalizing the deductive
+calculus of ZFC is outside its scope. This review compares the submitted
+argument with the formal statements. It makes no judgment about historical priority.
+\end{document}

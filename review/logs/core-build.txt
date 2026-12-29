@@ -1,0 +1,132 @@
+✔ [2377/2410] Built FourStatement
+✔ [2378/2410] Built DncFoundation
+✔ [2379/2410] Built FourPageOne
+✔ [2380/2410] Built DncPrograms
+✔ [2381/2410] Built DncAvoid
+✔ [2382/2410] Built DncArray
+✔ [2383/2410] Built DncTranslate
+✔ [2384/2410] Built DncFixed
+✔ [2385/2410] Built DncName
+✔ [2386/2410] Built DncWords
+✔ [2387/2410] Built DncMass
+✔ [2388/2410] Built DncPacking
+✔ [2389/2410] Built DncTests
+✔ [2390/2410] Built DncRecovery
+✔ [2391/2410] Built DncTally
+✔ [2392/2410] Built DncEstimate
+✔ [2393/2410] Built DncBounded
+✔ [2394/2410] Built DncTable
+✔ [2395/2410] Built DncSelection
+✔ [2396/2410] Built DncVote
+✔ [2397/2410] Built DncReconstruct
+✔ [2398/2410] Built DncSlices
+✔ [2399/2410] Built DncFubini
+✔ [2400/2410] Built DncTheoremA
+✔ [2401/2410] Built DncStages
+✔ [2402/2410] Built DncArslanov
+✔ [2403/2410] Built DncTheoremB
+✔ [2404/2410] Built DncReference
+✔ [2405/2410] Built DncRationals
+✔ [2406/2410] Built DncCofinal
+✔ [2407/2410] Built DncDetails
+✔ [2408/2410] Built DncPageOne
+ℹ [2409/2410] Built FourPermutationsDNC
+info: FourPermutationsDNC.lean:18:0: FourDNC.page_one : PageOne.TheoremsAB
+info: FourPermutationsDNC.lean:19:0: FourDNC.theoremA (Φ : Numbering) (B : SacksChecks.Tape) :
+  ∃ p,
+    (∀ᵐ (x : SacksChecks.Tape) ∂law p, SacksChecks.Effective.Oracle.degree B ≤ SacksChecks.Effective.Oracle.degree x) ∧
+      ∀ (f : SacksChecks.Tape → SacksChecks.Tape),
+        Measurable f →
+          Symmetry B f →
+            Xor'
+              (∀ᵐ (x : SacksChecks.Tape) ∂law p,
+                SacksChecks.Effective.Oracle.degree (f x) ≤ SacksChecks.Effective.Oracle.degree x)
+              (∀ᵐ (x : SacksChecks.Tape) ∂law p,
+                ∃ d,
+                  TuringReducible (natOracle d)
+                      (SacksChecks.Effective.Oracle.oracle (SacksChecks.Effective.join x (f x))) ∧
+                    ∀ (e m : ℕ), m ∈ Φ.eval e x e → d e ≠ m)
+info: FourPermutationsDNC.lean:20:0: FourDNC.theoremAB (Φ : Numbering) (B : SacksChecks.Tape) :
+  ∃ p,
+    (∀ᵐ (x : SacksChecks.Tape) ∂law p, SacksChecks.Effective.Oracle.degree B ≤ SacksChecks.Effective.Oracle.degree x) ∧
+      (∀ (f : SacksChecks.Tape → SacksChecks.Tape),
+          Measurable f →
+            Symmetry B f →
+              Xor'
+                (∀ᵐ (x : SacksChecks.Tape) ∂law p,
+                  SacksChecks.Effective.Oracle.degree (f x) ≤ SacksChecks.Effective.Oracle.degree x)
+                (∀ᵐ (x : SacksChecks.Tape) ∂law p, Avoid Φ x (SacksChecks.Effective.join x (f x)))) ∧
+        ∀ (f : SacksChecks.Tape → SacksChecks.Tape),
+          SacksChecks.Effective.Oracle.Enumerates f →
+            Symmetry B f →
+              Xor'
+                (∀ᵐ (x : SacksChecks.Tape) ∂law p,
+                  SacksChecks.Effective.Oracle.degree (f x) ≤ SacksChecks.Effective.Oracle.degree x)
+                (∀ᵐ (x : SacksChecks.Tape) ∂law p,
+                  SacksChecks.Effective.Oracle.degree (SacksChecks.Effective.jump x) ≤
+                    SacksChecks.Effective.Oracle.degree (SacksChecks.Effective.join x (f x)))
+info: FourPermutationsDNC.lean:21:0: FourDNC.both_dichotomies (B : SacksChecks.Tape) :
+  ∃ p,
+    (∀ᵐ (x : SacksChecks.Tape) ∂law p, SacksChecks.Effective.Oracle.degree B ≤ SacksChecks.Effective.Oracle.degree x) ∧
+      ∀ (Φ : Numbering),
+        (∀ (f : SacksChecks.Tape → SacksChecks.Tape),
+            Measurable f →
+              Symmetry B f →
+                Xor'
+                  (∀ᵐ (x : SacksChecks.Tape) ∂law p,
+                    SacksChecks.Effective.Oracle.degree (f x) ≤ SacksChecks.Effective.Oracle.degree x)
+                  (∀ᵐ (x : SacksChecks.Tape) ∂law p,
+                    ∃ d,
+                      TuringReducible (natOracle d)
+                          (SacksChecks.Effective.Oracle.oracle (SacksChecks.Effective.join x (f x))) ∧
+                        ∀ (e m : ℕ), m ∈ Φ.eval e x e → d e ≠ m)) ∧
+          ∀ (i : ℕ),
+            Symmetry B (Φ.enumerated i) →
+              Xor'
+                (∀ᵐ (x : SacksChecks.Tape) ∂law p,
+                  SacksChecks.Effective.Oracle.degree (Φ.enumerated i x) ≤ SacksChecks.Effective.Oracle.degree x)
+                (∀ᵐ (x : SacksChecks.Tape) ∂law p,
+                  SacksChecks.Effective.Oracle.degree (Φ.halts x) ≤
+                    SacksChecks.Effective.Oracle.degree (SacksChecks.Effective.join x (Φ.enumerated i x)))
+info: FourPermutationsDNC.lean:22:0: FourDNC.sacks_on_cone (B : SacksChecks.Tape) :
+  ¬∃ f,
+      SacksChecks.Effective.Oracle.Enumerates f ∧
+        InvariantOn B f ∧
+          ∀ (x : SacksChecks.Tape),
+            SacksChecks.Effective.Oracle.degree B ≤ SacksChecks.Effective.Oracle.degree x →
+              SacksChecks.Effective.Oracle.degree x < SacksChecks.Effective.Oracle.degree (f x) ∧
+                SacksChecks.Effective.Oracle.degree (f x) <
+                  SacksChecks.Effective.Oracle.degree (SacksChecks.Effective.jump x)
+info: FourPermutationsDNC.lean:24:0: 'FourDNC.page_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: FourPermutationsDNC.lean:25:0: 'FourDNC.Explicit.dnc_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: FourPermutationsDNC.lean:26:0: 'FourDNC.Explicit.jump_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: FourPermutationsDNC.lean:27:0: 'FourDNC.standard' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: FourPermutationsDNC.lean:28:0: 'FourDNC.gen_pr' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: FourPermutationsDNC.lean:29:0: 'FourDNC.law_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: FourPermutationsDNC.lean:30:0: 'FourDNC.joint_estimation' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: FourPermutationsDNC.lean:31:0: 'FourDNC.Numbering.halts_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: FourPermutationsDNC.lean:32:0: 'FourDNC.Numbering.lists' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: FourPermutationsDNC.lean:33:0: 'FourDNC.lemma_4_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: FourPermutationsDNC.lean:34:0: 'FourDNC.joint_exhausts' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: FourPermutationsDNC.lean:35:0: 'FourDNC.lemma_6_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: FourPermutationsDNC.lean:36:0: 'FourDNC.lemma_6_2_on_cone' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: FourPermutationsDNC.lean:37:0: 'FourDNC.lemma_7_1_on_cone' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: FourPermutationsDNC.lean:38:0: 'FourDNC.lemma_8_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: FourPermutationsDNC.lean:39:0: 'FourDNC.positive_dnc' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: FourPermutationsDNC.lean:40:0: 'FourDNC.both_dichotomies' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: FourPermutationsDNC.lean:41:0: 'FourDNC.lemma_6_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: FourPermutationsDNC.lean:42:0: 'FourDNC.lemma_7_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: FourPermutationsDNC.lean:43:0: 'FourDNC.theoremA' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: FourPermutationsDNC.lean:44:0: 'FourDNC.arslanov' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: FourPermutationsDNC.lean:45:0: 'FourDNC.pointwise' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: FourPermutationsDNC.lean:46:0: 'FourDNC.theoremB' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: FourPermutationsDNC.lean:47:0: 'FourDNC.theoremAB' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: FourPermutationsDNC.lean:48:0: 'FourDNC.sacks_on_cone' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: FourPermutationsDNC.lean:49:0: 'FourDNC.sacks_post' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: FourPermutationsDNC.lean:50:0: 'FourDNC.four_checked' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: FourPermutationsDNC.lean:51:0: 'FourDNC.sacks_checked' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: FourPermutationsDNC.lean:52:0: 'FourDNC.cofinal_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: FourPermutationsDNC.lean:53:0: 'FourDNC.c_e_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: FourPermutationsDNC.lean:54:0: 'FourDNC.four_permutations_dnc' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: FourPermutationsDNC.lean:55:0: 'FourDNC.negative_sacks' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully.

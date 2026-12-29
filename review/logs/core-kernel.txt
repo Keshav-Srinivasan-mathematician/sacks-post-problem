@@ -1,0 +1,19 @@
+33 project modules (0 from MartinInput)
+1768 safe, nonpartial constants including 1215 theorems
+Duplicate theorem proofs checked with fresh names: 0
+Kernel replay complete. Testing dependencies.
+FourDNC.page_one: checked, 1344 project constants, Martin archive = false
+FourDNC.both_dichotomies: checked, 1300 project constants, Martin archive = false
+FourDNC.lemma_4_1: checked, 741 project constants, Martin archive = false
+FourDNC.lemma_6_1: checked, 854 project constants, Martin archive = false
+FourDNC.lemma_6_2_on_cone: checked, 959 project constants, Martin archive = false
+FourDNC.lemma_7_1_on_cone: checked, 1022 project constants, Martin archive = false
+FourDNC.lemma_8_1: checked, 1076 project constants, Martin archive = false
+FourDNC.theoremA: checked, 1215 project constants, Martin archive = false
+FourDNC.theoremB: checked, 1286 project constants, Martin archive = false
+FourDNC.theoremAB: checked, 1287 project constants, Martin archive = false
+FourDNC.four_permutations_dnc: checked, 1299 project constants, Martin archive = false
+FourDNC.negative_sacks: checked, 1290 project constants, Martin archive = false
+FourDNC.sacks_post: checked, 1282 project constants, Martin archive = false
+FourDNC.cofinal_four: checked, 1215 project constants, Martin archive = false
+All dependency checks passed. Earlier endpoint and dichotomy theorems unused.

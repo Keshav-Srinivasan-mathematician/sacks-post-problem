@@ -1,0 +1,31 @@
+155 project modules (103 from MartinInput)
+8159 safe, nonpartial constants including 5850 theorems
+Duplicate theorem proofs checked with fresh names: 1
+Kernel replay complete. Testing dependencies.
+FourDNC.page_one: checked, 1344 project constants, Martin archive = false
+FourDNC.both_dichotomies: checked, 1300 project constants, Martin archive = false
+FourDNC.lemma_4_1: checked, 741 project constants, Martin archive = false
+FourDNC.lemma_6_1: checked, 854 project constants, Martin archive = false
+FourDNC.lemma_6_2_on_cone: checked, 959 project constants, Martin archive = false
+FourDNC.lemma_7_1_on_cone: checked, 1022 project constants, Martin archive = false
+FourDNC.lemma_8_1: checked, 1076 project constants, Martin archive = false
+FourDNC.theoremA: checked, 1215 project constants, Martin archive = false
+FourDNC.theoremB: checked, 1286 project constants, Martin archive = false
+FourDNC.theoremAB: checked, 1287 project constants, Martin archive = false
+FourDNC.four_permutations_dnc: checked, 1299 project constants, Martin archive = false
+FourDNC.negative_sacks: checked, 1290 project constants, Martin archive = false
+FourDNC.sacks_post: checked, 1282 project constants, Martin archive = false
+FourDNC.cofinal_four: checked, 1215 project constants, Martin archive = false
+FourDNC.finite_iff: checked, 310 project constants, Martin archive = false
+FourDNC.cone_checked: checked, 3730 project constants, Martin archive = true
+FourDNC.upper_checked: checked, 3846 project constants, Martin archive = true
+FourDNC.trichotomy_checked: checked, 5900 project constants, Martin archive = true
+FourDNC.finite_rea_complete: checked, 417 project constants, Martin archive = false
+FourDNC.nce_level: checked, 354 project constants, Martin archive = false
+FourDNC.example_checked: checked, 450 project constants, Martin archive = false
+FourDNC.superlow_example: checked, 504 project constants, Martin archive = false
+FourDNC.corollary_11_1: checked, 3713 project constants, Martin archive = true
+FourDNC.corollary_11_2: checked, 3801 project constants, Martin archive = true
+FourDNC.nce_no_middle: checked, 3847 project constants, Martin archive = true
+FourDNC.corollary_13_1: checked, 5888 project constants, Martin archive = true
+All dependency checks passed. Earlier endpoint and dichotomy theorems unused.
